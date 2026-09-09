@@ -1,0 +1,240 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFramework = net10.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.EntryPointFilePath = 
+build_property.RootNamespace = ProyectoFinalSistemaDeRegistroMaferrerWeb
+build_property.RootNamespace = ProyectoFinalSistemaDeRegistroMaferrerWeb
+build_property.ProjectDir = C:\Users\anaze\source\repos\Final\ProyectoFinalSistemaDeRegistroMaferrerWeb\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 10.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\anaze\source\repos\Final\ProyectoFinalSistemaDeRegistroMaferrerWeb
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Aportaciones/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXBvcnRhY2lvbmVzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Aportaciones/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXBvcnRhY2lvbmVzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Aportaciones/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXBvcnRhY2lvbmVzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Aportaciones/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXBvcnRhY2lvbmVzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Aportaciones/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXBvcnRhY2lvbmVzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Avanzados/Expediente.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXZhbnphZG9zXEV4cGVkaWVudGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Avanzados/Patrimonio.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXZhbnphZG9zXFBhdHJpbW9uaW8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Avanzados/Seguridad.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXZhbnphZG9zXFNlZ3VyaWRhZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Avisos/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXZpc29zXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Avisos/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXZpc29zXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Avisos/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXZpc29zXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Avisos/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXZpc29zXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Avisos/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXZpc29zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Habitantes/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSGFiaXRhbnRlc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Habitantes/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSGFiaXRhbnRlc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Habitantes/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSGFiaXRhbnRlc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Habitantes/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSGFiaXRhbnRlc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Habitantes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSGFiaXRhbnRlc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Incidentes/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5jaWRlbnRlc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Incidentes/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5jaWRlbnRlc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Incidentes/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5jaWRlbnRlc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Incidentes/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5jaWRlbnRlc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Incidentes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5jaWRlbnRlc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Reportes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwb3J0ZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Reservaciones/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzZXJ2YWNpb25lc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Reservaciones/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzZXJ2YWNpb25lc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Reservaciones/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzZXJ2YWNpb25lc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Reservaciones/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzZXJ2YWNpb25lc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Reservaciones/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzZXJ2YWNpb25lc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Vehiculos/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVoaWN1bG9zXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Vehiculos/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVoaWN1bG9zXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Vehiculos/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVoaWN1bG9zXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Vehiculos/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVoaWN1bG9zXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Vehiculos/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVoaWN1bG9zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Visitantes/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmlzaXRhbnRlc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Visitantes/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmlzaXRhbnRlc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Visitantes/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmlzaXRhbnRlc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Visitantes/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmlzaXRhbnRlc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Visitantes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmlzaXRhbnRlc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Viviendas/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVml2aWVuZGFzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Viviendas/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVml2aWVuZGFzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Viviendas/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVml2aWVuZGFzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Viviendas/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVml2aWVuZGFzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Viviendas/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVml2aWVuZGFzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/anaze/source/repos/Final/ProyectoFinalSistemaDeRegistroMaferrerWeb/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-w2a62vqyw1
