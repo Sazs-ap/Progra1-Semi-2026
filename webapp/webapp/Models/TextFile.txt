@@ -1,0 +1,16 @@
+﻿CREATE TABLE [dbo].[matricula] (
+    [idMatricula] INT  IDENTITY (1, 1) NOT NULL,
+    [idAlumno]    INT  NOT NULL,
+    [idPeriodo]   INT  NOT NULL,
+    [fecha]       DATE NOT NULL,
+    PRIMARY KEY CLUSTERED ([idMatricula] ASC),
+    CONSTRAINT [FK_matricula_alumnos] FOREIGN KEY ([idAlumno]) REFERENCES [dbo].[alumnos] ([idAlumno]),
+    CONSTRAINT [FK_matricula_periodos] FOREIGN KEY ([idPeriodo]) REFERENCES [dbo].[periodos] ([idPeriodo])
+);
+
+CREATE TABLE [dbo].[periodos] (
+    [idPeriodo] INT       IDENTITY (1, 1) NOT NULL,
+    [fecha]     DATE      NOT NULL,
+    [periodo]   CHAR (25) NOT NULL,
+    PRIMARY KEY CLUSTERED ([idPeriodo] ASC)
+);
