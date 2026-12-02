@@ -12,7 +12,7 @@
         <div class="card-body">
             <div class="row p-1">
                 <div class="col-3 col-md-2">ALUMNO</div>
-                <div class="col-9 col-md-4">
+                <div class="col-8 col-md-4">
                     <input list="dlsAlumnos" required autocomplete="off" type="text" class="form-control" id="txtAlumnoMatricula" name="txtAlumnoMatricula" />
                     <datalist id="dlsAlumnos"></datalist>
                 </div>
@@ -73,7 +73,7 @@ async function mostrarPeriodosMatricula() {
     let periodos = await obtenerDatos('', 'Periodos'),
         filas = '';
     periodos.forEach(periodo => {
-        filas += `<option data-idalumno="${periodo.idPeriodo}" value="${periodo.periodo.trim()}"></option>`;
+        filas += `<option data-idperiodo="${periodo.idPeriodo}" value="${periodo.periodo.trim()}"></option>`;
     });
     dlsPeriodos.innerHTML = filas;
 }
@@ -112,7 +112,7 @@ function obtenerIdForaneo(tabla = 'Alumno') {
     let $options = $(`#dls${tabla}s`);
     if ($options.legth == 0) return 0;
     const foraneoSeleccionado = Array.from($options[0].options).find(option => option.value.trim() === $(`#txt${tabla}Matricula`).val().trim());
-    return foraneoSeleccionado?.dataset[`id$${tabla.toLowerCase()}`] || 0;
+    return foraneoSeleccionado?.dataset[`id${tabla.toLowerCase()}`] || 0;
 }
 function nuevoMatricula() {
     accion = "nuevo";

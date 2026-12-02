@@ -72,6 +72,10 @@ async function eliminarAlumno(alumno, e) {
     
 }
 function mostrarDatosAlumno(alumno) { 
-    modificarAlumno(alumno);
+    if (formActivo == "matricula") {
+        txtAlumnoMatricula.value = alumno?.nombre?.trim() || '';
+    } else {
+        modificarAlumno(alumno);
+    }
 }
 </script>
