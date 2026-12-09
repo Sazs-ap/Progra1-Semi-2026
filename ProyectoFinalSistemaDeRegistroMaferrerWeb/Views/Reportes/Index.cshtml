@@ -1,0 +1,737 @@
+﻿@using ProyectoFinalSistemaDeRegistroMaferrerWeb.Models
+@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Reportes";
+    string tipo = ViewBag.Tipo ?? "habitantes";
+}
+
+<style>
+    .rep-hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.36rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(139, 92, 246, 0.14) 50%, rgba(6, 182, 212, 0.14) 100%);
+        color: #4338ca;
+        border: 1px solid rgba(99, 102, 241, 0.25);
+        margin-bottom: 0.45rem;
+    }
+
+    .rep-tabs-bar {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 0.45rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+
+    .rep-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.48rem;
+        padding: 0.58rem 1.05rem;
+        border-radius: 12px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #475569;
+        text-decoration: none;
+        transition: all 0.18s ease;
+    }
+
+        .rep-tab:hover {
+            background-color: #f8fafc;
+            color: #4f46e5;
+        }
+
+        .rep-tab.active {
+            background: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 100%);
+            color: #ffffff !important;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+        }
+
+            .rep-tab.active i {
+                color: #ffffff !important;
+            }
+
+    .rep-sheet {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.045);
+    }
+
+    .rep-sheet-header {
+        background: linear-gradient(120deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+        color: #ffffff;
+        padding: 1.5rem 1.75rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .rep-sheet-header::after {
+            content: "";
+            position: absolute;
+            top: -40%;
+            right: -8%;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.35) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+    .rep-meta-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #e0e7ff;
+        padding: 0.34rem 0.82rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 500;
+    }
+
+    .rep-toolbar {
+        background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 0.85rem 1.5rem;
+    }
+
+    .rep-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.78rem;
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.14) 0%, rgba(139, 92, 246, 0.16) 100%);
+        color: #4338ca;
+        border: 1px solid rgba(99, 102, 241, 0.25);
+        flex-shrink: 0;
+    }
+
+    .rep-code-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.3rem 0.72rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        font-family: 'JetBrains Mono', monospace;
+        background: #eef2ff;
+        color: #3730a3;
+        border: 1px solid #c7d2fe;
+    }
+
+    .rep-badge-ok {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.32rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: #ecfdf5;
+        color: #047857;
+        border: 1px solid #a7f3d0;
+    }
+
+    .rep-badge-warn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.32rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: #fffbeb;
+        color: #b45309;
+        border: 1px solid #fde68a;
+    }
+
+    .rep-badge-neutral {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.32rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+    }
+
+    .rep-sheet-footer {
+        background: #f8fafc;
+        border-top: 1px solid #e2e8f0;
+        padding: 1rem 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .rep-summary-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+        color: #3730a3;
+        border: 1px solid #c7d2fe;
+        padding: 0.45rem 1rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.86rem;
+    }
+
+    @@media print {
+        .no-print,
+        .rep-tabs-bar,
+        .rep-toolbar,
+        .app-sidebar,
+        .app-topbar,
+        .app-footer,
+        header,
+        footer {
+            display: none !important;
+        }
+
+        .app-main {
+            margin-left: 0 !important;
+        }
+
+        body {
+            background: #ffffff !important;
+        }
+
+        .rep-sheet {
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        .rep-sheet-header {
+            background: #0f172a !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+    }
+</style>
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 no-print">
+    <div>
+        <div class="rep-hero-badge">
+            <i class="bi bi-bar-chart-line-fill"></i>
+            <span>Centro de Análisis y Auditoría</span>
+        </div>
+        <h1 class="h3 fw-bold mb-0">Reportes</h1>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-success rounded-pill px-4 py-2 shadow-sm" onclick="exportarTablaCSV()">
+            <i class="bi bi-file-earmark-spreadsheet-fill me-1"></i>Exportar a Excel
+        </button>
+        <button type="button" class="btn btn-dark rounded-pill px-4 py-2 shadow-sm" onclick="window.print()">
+            <i class="bi bi-printer-fill me-1"></i>Imprimir / Guardar PDF
+        </button>
+    </div>
+</div>
+
+<div class="rep-tabs-bar mb-4 no-print" role="group">
+    <a asp-action="Index" asp-route-tipo="habitantes" class="rep-tab @(tipo == "habitantes" ? "active" : "")">
+        <i class="bi bi-people-fill text-primary"></i>
+        <span>Lista de Habitantes</span>
+    </a>
+    <a asp-action="Index" asp-route-tipo="aportaciones_mes" class="rep-tab @(tipo == "aportaciones_mes" ? "active" : "")">
+        <i class="bi bi-wallet2 text-success"></i>
+        <span>Aportaciones del Mes</span>
+    </a>
+    <a asp-action="Index" asp-route-tipo="solventes_pendientes" class="rep-tab @(tipo == "solventes_pendientes" ? "active" : "")">
+        <i class="bi bi-patch-check-fill text-info"></i>
+        <span>Solventes y Pendientes</span>
+    </a>
+    <a asp-action="Index" asp-route-tipo="visitas" class="rep-tab @(tipo == "visitas" ? "active" : "")">
+        <i class="bi bi-person-badge-fill text-warning"></i>
+        <span>Registro de Visitas</span>
+    </a>
+    <a asp-action="Index" asp-route-tipo="incidentes" class="rep-tab @(tipo == "incidentes" ? "active" : "")">
+        <i class="bi bi-shield-exclamation text-danger"></i>
+        <span>Registro de Incidentes</span>
+    </a>
+    <a asp-action="Index" asp-route-tipo="viviendas" class="rep-tab @(tipo == "viviendas" ? "active" : "")">
+        <i class="bi bi-houses-fill text-primary"></i>
+        <span>Viviendas</span>
+    </a>
+    <a asp-action="Index" asp-route-tipo="vehiculos" class="rep-tab @(tipo == "vehiculos" ? "active" : "")">
+        <i class="bi bi-car-front-fill text-success"></i>
+        <span>Vehículos</span>
+    </a>
+    <a asp-action="Index" asp-route-tipo="reservaciones" class="rep-tab @(tipo == "reservaciones" ? "active" : "")">
+        <i class="bi bi-calendar-event-fill text-warning"></i>
+        <span>Reservaciones</span>
+    </a>
+    <a asp-action="Index" asp-route-tipo="avisos" class="rep-tab @(tipo == "avisos" ? "active" : "")">
+        <i class="bi bi-megaphone-fill text-info"></i>
+        <span>Avisos</span>
+    </a>
+</div>
+
+<div class="rep-sheet">
+    <div class="rep-sheet-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge rounded-pill text-white px-3 py-1" style="background: rgba(99, 102, 241, 0.45); border: 1px solid rgba(165, 180, 252, 0.4);">
+                    REPORTE OFICIAL
+                </span>
+                <span class="small opacity-75">Colonia Alberto Maferrer</span>
+            </div>
+            <h4 class="fw-bold mb-1">@ViewBag.Titulo</h4>
+            <small class="opacity-75">Consolidado generado desde el Sistema de Gestión Residencial</small>
+        </div>
+
+        <div class="text-md-end">
+            <div class="rep-meta-pill mb-1">
+                <i class="bi bi-calendar3"></i>
+                <span>Generado el @DateTime.Now.ToString("dd/MM/yyyy HH:mm")</span>
+            </div>
+            <div class="small opacity-75">
+                Usuario: <strong>@(User.Identity?.Name ?? "admin")</strong>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="p-4 p-md-5 text-center">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                 style="width: 56px; height: 56px; background: #eef2ff; color: #4f46e5; font-size: 1.4rem;">
+                <i class="bi bi-inbox"></i>
+            </div>
+            <h5 class="fw-bold mb-1">Sin registros disponibles</h5>
+            <p class="text-muted small mb-0">No hay datos para este reporte en el período seleccionado.</p>
+        </div>
+    }
+    else
+    {
+        <div class="rep-toolbar d-flex flex-wrap justify-content-between align-items-center gap-2 no-print">
+            <div class="input-group" style="max-width: 380px;">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-primary"></i></span>
+                <input type="text" id="filtroReporte" class="form-control form-control-sm" placeholder="Buscar dentro de este reporte..." />
+            </div>
+            <span class="text-muted small">
+                Filas visibles: <strong class="text-dark" id="contadorFilasReporte">@Model.Count()</strong>
+            </span>
+        </div>
+
+        <div class="table-responsive">
+            @if (tipo == "viviendas")
+            {
+                <table class="table align-middle mb-0" id="tablaReporte">
+                    <thead>
+                        <tr>
+                            <th>N° Casa</th>
+                            <th>Pasaje</th>
+                            <th>Estado</th>
+                            <th>Cuota</th>
+                            <th>Residente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Vivienda v in Model)
+                        {
+                            <tr>
+                                <td><span class="rep-code-pill">@v.NumeroCasa</span></td>
+                                <td class="fw-semibold">@v.Pasaje</td>
+                                <td><span class="rep-badge-neutral">@v.Estado</span></td>
+                                <td class="fw-bold text-success">@v.CuotaMensual.ToString("C2")</td>
+                                <td>@(v.IdHabitantesNavigation?.Nombre ?? "Sin asignar")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else if (tipo == "vehiculos")
+            {
+                <table class="table align-middle mb-0" id="tablaReporte">
+                    <thead>
+                        <tr>
+                            <th>Placa</th>
+                            <th>Marca y Modelo</th>
+                            <th>Color</th>
+                            <th>Marbete</th>
+                            <th>Propietario</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Vehiculo c in Model)
+                        {
+                            <tr>
+                                <td><span class="rep-code-pill">@c.Placa</span></td>
+                                <td class="fw-semibold">@c.Marca @c.Modelo</td>
+                                <td>@c.Color</td>
+                                <td><span class="rep-badge-ok">@c.Marbete</span></td>
+                                <td>@(c.IdHabitantesNavigation?.Nombre ?? "-")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else if (tipo == "reservaciones")
+            {
+                <table class="table align-middle mb-0" id="tablaReporte">
+                    <thead>
+                        <tr>
+                            <th>Área Común</th>
+                            <th>Fecha</th>
+                            <th>Horario</th>
+                            <th>Estado</th>
+                            <th>Solicitante</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Reservacione r in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@r.AreaComun</td>
+                                <td>@r.FechaEvento.ToString("dd/MM/yyyy")</td>
+                                <td>@r.HoraInicio - @r.HoraFin</td>
+                                <td><span class="rep-badge-warn">@r.Estado</span></td>
+                                <td>@(r.IdHabitantesNavigation?.Nombre ?? "-")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else if (tipo == "avisos")
+            {
+                <table class="table align-middle mb-0" id="tablaReporte">
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Contenido</th>
+                            <th>Fecha Publicación</th>
+                            <th>Prioridad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Aviso a in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@a.Titulo</td>
+                                <td class="text-muted small">@a.Contenido</td>
+                                <td>@a.FechaPublicacion.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td><span class="rep-badge-neutral">@a.Prioridad</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else if (tipo == "aportaciones_mes")
+            {
+                <table class="table align-middle mb-0" id="tablaReporte">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Habitante</th>
+                            <th>Concepto</th>
+                            <th>Monto</th>
+                            <th>N° Comprobante</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Aportacione item in Model)
+                        {
+                            var nom = item.IdHabitantesNavigation?.Nombre ?? "Sin habitante";
+                            var ini = nom.Length > 0 ? nom.Substring(0, 1).ToUpper() : "?";
+                            <tr>
+                                <td class="text-nowrap text-secondary fw-medium">
+                                    <i class="bi bi-calendar3 text-primary me-1"></i>@(item.Fecha?.ToString("dd/MM/yyyy") ?? "-")
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="rep-avatar">@ini</span>
+                                        <span class="fw-semibold text-dark">@nom</span>
+                                    </div>
+                                </td>
+                                <td class="text-dark">@item.Concepto</td>
+                                <td class="fw-bold text-success">@item.Monto.ToString("C2")</td>
+                                <td>
+                                    <span class="rep-code-pill">
+                                        <i class="bi bi-receipt"></i>@(item.NumComprobante ?? "-")
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else if (tipo == "solventes_pendientes")
+            {
+                <table class="table align-middle mb-0" id="tablaReporte">
+                    <thead>
+                        <tr>
+                            <th>Habitante</th>
+                            <th>Casa</th>
+                            <th>Estado</th>
+                            <th>Pagos Pendientes</th>
+                            <th>Monto Adeudado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            string nom = item.Nombre?.ToString() ?? "?";
+                            var ini = nom.Length > 0 ? nom.Substring(0, 1).ToUpper() : "?";
+                            var deuda = (decimal)item.MontoAdeudado;
+                            var claseMonto = deuda > 0 ? "text-danger" : "text-success";
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="rep-avatar">@ini</span>
+                                        <span class="fw-semibold text-dark">@item.Nombre</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="rep-code-pill">
+                                        <i class="bi bi-house-door-fill"></i>@item.Casa
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (item.Estado == "Solvente")
+                                    {
+                                        <span class="rep-badge-ok">
+                                            <i class="bi bi-check-circle-fill"></i>Solvente
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="rep-badge-warn">
+                                            <i class="bi bi-exclamation-circle-fill"></i>Pendiente
+                                        </span>
+                                    }
+                                </td>
+                                <td class="fw-semibold text-secondary">@item.PagosPendientes</td>
+                                <td class="fw-bold @claseMonto">@deuda.ToString("C2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else if (tipo == "visitas")
+            {
+                <table class="table align-middle mb-0" id="tablaReporte">
+                    <thead>
+                        <tr>
+                            <th>Entrada</th>
+                            <th>Visitante</th>
+                            <th>Casa</th>
+                            <th>Motivo</th>
+                            <th>Habitante</th>
+                            <th>Salida</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Visitante item in Model)
+                        {
+                            var vis = item.NombreVisitante ?? "?";
+                            var ini = vis.Length > 0 ? vis.Substring(0, 1).ToUpper() : "?";
+                            <tr>
+                                <td class="text-nowrap fw-medium text-secondary">
+                                    <i class="bi bi-box-arrow-in-right text-primary me-1"></i>@item.HoraEntrada.ToString("dd/MM/yyyy HH:mm")
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="rep-avatar">@ini</span>
+                                        <span class="fw-semibold text-dark">@item.NombreVisitante</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="rep-code-pill">
+                                        <i class="bi bi-house-door-fill"></i>@item.NumeroCasa
+                                    </span>
+                                </td>
+                                <td class="text-secondary">@item.Motivo</td>
+                                <td class="fw-medium text-dark">@(item.IdHabitantesNavigation?.Nombre ?? "Sin habitante")</td>
+                                <td class="text-nowrap">
+                                    @if (item.HoraSalida != null)
+                                    {
+                                        <span class="rep-badge-neutral">
+                                            <i class="bi bi-box-arrow-left"></i>@item.HoraSalida?.ToString("dd/MM/yyyy HH:mm")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="rep-badge-ok">
+                                            <i class="bi bi-record-circle-fill"></i>En visita
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else if (tipo == "incidentes")
+            {
+                <table class="table align-middle mb-0" id="tablaReporte">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Lugar</th>
+                            <th>Descripción</th>
+                            <th>Habitante</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Incidente item in Model)
+                        {
+                            var est = (item.Estado ?? "").ToLower();
+                            var claseEst = (est.Contains("cerrado") || est.Contains("resuelto")) ? "rep-badge-ok" : "rep-badge-warn";
+                            <tr>
+                                <td class="text-nowrap text-secondary fw-medium">
+                                    <i class="bi bi-calendar3 text-primary me-1"></i>@item.Fecha.ToString("dd/MM/yyyy")
+                                </td>
+                                <td>
+                                    <span class="rep-code-pill">
+                                        <i class="bi bi-tag-fill"></i>@item.Tipo
+                                    </span>
+                                </td>
+                                <td class="text-nowrap text-secondary">
+                                    <i class="bi bi-geo-alt-fill text-danger me-1"></i>@item.Lugar
+                                </td>
+                                <td class="text-dark">@(item.Descripcion ?? "-")</td>
+                                <td class="fw-medium text-dark">@(item.IdHabitantesNavigation?.Nombre ?? "Sin habitante")</td>
+                                <td>
+                                    <span class="@claseEst">@item.Estado</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <table class="table align-middle mb-0" id="tablaReporte">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Casa / Código</th>
+                            <th>Dirección</th>
+                            <th>Teléfono</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Habitante item in Model)
+                        {
+                            var nom = item.Nombre ?? "?";
+                            var ini = nom.Length > 0 ? nom.Substring(0, 1).ToUpper() : "?";
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="rep-avatar">@ini</span>
+                                        <span class="fw-semibold text-dark">@item.Nombre</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="rep-code-pill">
+                                        <i class="bi bi-house-door-fill"></i>@item.Codigo
+                                    </span>
+                                </td>
+                                <td class="text-secondary">
+                                    <i class="bi bi-geo-alt text-primary me-1"></i>@(item.Direccion ?? "-")
+                                </td>
+                                <td class="text-nowrap fw-medium text-dark">
+                                    <i class="bi bi-telephone text-primary me-1"></i>@(item.Telefono ?? "-")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    }
+
+    <div class="rep-sheet-footer">
+        <div class="small text-muted">
+            <i class="bi bi-shield-check text-primary me-1"></i>
+            Colonia Alberto Maferrer · Documento administrativo
+        </div>
+
+        <div class="rep-summary-pill">
+            <i class="bi bi-list-check"></i>
+            <span>Total de registros: @Model.Count()</span>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const input = document.getElementById('filtroReporte');
+            const tabla = document.getElementById('tablaReporte');
+            const contador = document.getElementById('contadorFilasReporte');
+
+            if (input && tabla) {
+                input.addEventListener('input', function () {
+                    const termino = this.value.toLowerCase().trim();
+                    const filas = tabla.querySelectorAll('tbody tr');
+                    let visibles = 0;
+
+                    filas.forEach(fila => {
+                        const texto = fila.textContent.toLowerCase();
+                        const coincide = texto.includes(termino);
+                        fila.style.display = coincide ? '' : 'none';
+                        if (coincide) visibles++;
+                    });
+
+                    if (contador) contador.textContent = visibles;
+                });
+            }
+        })();
+
+        function exportarTablaCSV() {
+            const tabla = document.getElementById('tablaReporte');
+            if (!tabla) {
+                alert('No hay datos disponibles para exportar en este reporte.');
+                return;
+            }
+
+            const filas = Array.from(tabla.querySelectorAll('tr'))
+                .filter(tr => tr.style.display !== 'none');
+
+            const csv = filas.map(fila => {
+                const celdas = Array.from(fila.querySelectorAll('th, td'));
+                return celdas.map(celda => {
+                    const texto = celda.innerText.replace(/\s+/g, ' ').trim().replace(/"/g, '""');
+                    return `"${texto}"`;
+                }).join(',');
+            }).join('\r\n');
+
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Reporte_@(tipo)_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+}

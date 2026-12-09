@@ -1,0 +1,504 @@
+@model IEnumerable<ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Aportacione>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Aportaciones";
+    var lista = Model.ToList();
+
+    bool EsPagadoOSolvente(string? estado)
+    {
+        var e = (estado ?? "").Trim().ToLowerInvariant();
+        return e == "solvente" || e == "pagado";
+    }
+
+    var totalRecaudado = lista.Where(a => EsPagadoOSolvente(a.Estado)).Sum(a => a.Monto);
+    var cantSolventes = lista.Count(a => EsPagadoOSolvente(a.Estado));
+    var cantPendientes = lista.Count(a => !EsPagadoOSolvente(a.Estado));
+}
+
+<style>
+    .ap-hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.36rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(139, 92, 246, 0.14) 50%, rgba(6, 182, 212, 0.14) 100%);
+        color: #4338ca;
+        border: 1px solid rgba(99, 102, 241, 0.25);
+        margin-bottom: 0.45rem;
+    }
+
+    .ap-kpi-card {
+        border-radius: 18px;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .ap-kpi-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    .ap-kpi-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    .ap-table-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
+    }
+
+    .ap-badge-ok {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.32rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: #ecfdf5;
+        color: #047857;
+        border: 1px solid #a7f3d0;
+    }
+
+    .ap-badge-warn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.32rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: #fffbeb;
+        color: #b45309;
+        border: 1px solid #fde68a;
+    }
+
+    .recibo-papel {
+        background: #ffffff;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .recibo-header-banner {
+        background: linear-gradient(120deg, #0f172a 0%, #1e1b4b 65%, #312e81 100%);
+        color: #ffffff;
+        border-radius: 14px;
+        padding: 1.1rem 1.25rem;
+        margin-bottom: 1.15rem;
+    }
+
+    .recibo-sello-ok {
+        display: inline-block;
+        border: 2.5px solid #059669;
+        color: #059669;
+        background: rgba(16, 185, 129, 0.08);
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        padding: 0.25rem 0.85rem;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        transform: rotate(-4deg);
+    }
+
+    .recibo-sello-pend {
+        display: inline-block;
+        border: 2.5px solid #d97706;
+        color: #b45309;
+        background: rgba(245, 158, 11, 0.1);
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        padding: 0.25rem 0.85rem;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        transform: rotate(-4deg);
+    }
+
+    @@media print {
+        .app-sidebar,
+        .app-topbar,
+        .app-footer,
+        .ap-hero-badge,
+        .ap-kpi-card,
+        .ap-table-card,
+        form.card,
+        .d-flex.flex-wrap.justify-content-between.align-items-end,
+        .modal-backdrop {
+            display: none !important;
+        }
+
+        .app-main {
+            margin-left: 0 !important;
+            padding: 0 !important;
+        }
+
+        body {
+            background: #ffffff !important;
+        }
+
+        #modalReciboAportacion {
+            position: static !important;
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            overflow: visible !important;
+            height: auto !important;
+        }
+
+        #modalReciboAportacion .modal-dialog {
+            max-width: 680px !important;
+            margin: 0 auto !important;
+            transform: none !important;
+        }
+
+        #modalReciboAportacion .modal-content {
+            box-shadow: none !important;
+            border: none !important;
+        }
+
+        #modalReciboAportacion .modal-header .btn-close,
+        #modalReciboAportacion .modal-footer {
+            display: none !important;
+        }
+
+        .recibo-papel,
+        .recibo-header-banner,
+        .recibo-sello-ok,
+        .recibo-sello-pend {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+    }
+</style>
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+        <div class="ap-hero-badge">
+            <i class="bi bi-wallet2"></i>
+            <span>Control Financiero Residencial</span>
+        </div>
+        <h1 class="h3 fw-bold mb-0">Aportaciones</h1>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary rounded-pill px-4 py-2 shadow-sm">
+        <i class="bi bi-plus-lg me-1"></i>Nuevo registro
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card ap-kpi-card h-100">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-subtitle mb-2 text-muted small fw-semibold">Total Recaudado (Solvente / Pagado)</h6>
+                    <h3 class="card-title text-primary fw-bold mb-0" id="kpiTotalRecaudado">@totalRecaudado.ToString("C2")</h3>
+                </div>
+                <div class="ap-kpi-icon" style="background: rgba(79, 70, 229, 0.12); color: #4f46e5;">
+                    <i class="bi bi-cash-stack"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card ap-kpi-card h-100">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-subtitle mb-2 text-muted small fw-semibold">Aportaciones Solventes / Pagadas</h6>
+                    <h3 class="card-title text-success fw-bold mb-0" id="kpiSolventes">@cantSolventes</h3>
+                </div>
+                <div class="ap-kpi-icon" style="background: rgba(16, 185, 129, 0.14); color: #059669;">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card ap-kpi-card h-100">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-subtitle mb-2 text-muted small fw-semibold">Aportaciones Pendientes</h6>
+                    <h3 class="card-title text-warning fw-bold mb-0" id="kpiPendientes">@cantPendientes</h3>
+                </div>
+                <div class="ap-kpi-icon" style="background: rgba(245, 158, 11, 0.14); color: #d97706;">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Index" method="get" class="card border-0 shadow-sm rounded-4 p-3 mb-3">
+    <div class="row g-2 align-items-center">
+        <div class="col-md-7">
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-primary"></i></span>
+                <input type="text"
+                       id="filtroInteractivo"
+                       name="buscar"
+                       value="@ViewData["Buscar"]"
+                       class="form-control"
+                       placeholder="Escribe para filtrar al instante o presiona Buscar en la base de datos..." />
+            </div>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary rounded-pill px-3"><i class="bi bi-funnel-fill me-1"></i>Buscar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-3">Limpiar</a>
+        </div>
+        <div class="col text-md-end text-muted small">
+            Mostrando <strong id="contadorFilas">@lista.Count</strong> registro(s)
+        </div>
+    </div>
+</form>
+
+<div class="ap-table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" id="tablaAportaciones">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Concepto</th>
+                    <th>Monto</th>
+                    <th>N° Comprobante</th>
+                    <th>Estado</th>
+                    <th>Habitante</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in lista)
+                {
+                    var esPagado = EsPagadoOSolvente(item.Estado);
+                    var estadoMostrar = string.IsNullOrWhiteSpace(item.Estado) ? "Pendiente" : item.Estado;
+                    var fechaTexto = item.Fecha?.ToString("dd/MM/yyyy") ?? "-";
+                    var habitanteTexto = item.IdHabitantesNavigation?.Nombre ?? "Sin habitante";
+                    var comprobanteTexto = string.IsNullOrWhiteSpace(item.NumComprobante) ? "S/N" : item.NumComprobante;
+                    var montoFormateado = item.Monto.ToString("C2");
+
+                    <tr data-monto="@item.Monto.ToString(CultureInfo.InvariantCulture)"
+                        data-estado="@(item.Estado ?? "")">
+                        <td class="text-nowrap text-secondary fw-medium">
+                            <i class="bi bi-calendar3 text-primary me-1"></i>@fechaTexto
+                        </td>
+                        <td class="fw-semibold text-dark">@item.Concepto</td>
+                        <td class="fw-bold @(esPagado ? "text-success" : "text-dark")">@montoFormateado</td>
+                        <td>
+                            @if (string.IsNullOrWhiteSpace(item.NumComprobante))
+                            {
+                                <span class="text-muted">-</span>
+                            }
+                            else
+                            {
+                                <span class="badge rounded-pill text-bg-light border text-dark px-2.5 py-1">
+                                    <i class="bi bi-receipt me-1 text-primary"></i>@item.NumComprobante
+                                </span>
+                            }
+                        </td>
+                        <td>
+                            <div class="d-inline-flex align-items-center gap-1.5">
+                                @if (esPagado)
+                                {
+                                    <span class="ap-badge-ok">
+                                        <i class="bi bi-check-circle-fill"></i>@item.Estado
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="ap-badge-warn">
+                                        <i class="bi bi-exclamation-circle-fill"></i>@estadoMostrar
+                                    </span>
+                                }
+                                <form asp-action="AlternarEstado" asp-route-id="@item.IdAportacion" asp-route-buscar="@ViewData["Buscar"]" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit"
+                                            class="btn btn-sm btn-light border rounded-circle p-1 lh-1"
+                                            title="@(esPagado ? "Marcar como Pendiente" : "Marcar como Pagado")"
+                                            style="width: 24px; height: 24px;">
+                                        <i class="bi bi-arrow-repeat text-primary" style="font-size: 0.72rem;"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                        <td class="fw-medium text-dark">@habitanteTexto</td>
+                        <td class="text-end text-nowrap">
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-success rounded-pill px-2.5 btn-ver-recibo"
+                                    title="Ver comprobante imprimible"
+                                    data-id="@item.IdAportacion"
+                                    data-comprobante="@comprobanteTexto"
+                                    data-fecha="@fechaTexto"
+                                    data-habitante="@habitanteTexto"
+                                    data-concepto="@item.Concepto"
+                                    data-monto="@montoFormateado"
+                                    data-estado="@estadoMostrar"
+                                    data-pagado="@(esPagado ? "1" : "0")">
+                                <i class="bi bi-receipt-cutoff me-1"></i>Recibo
+                            </button>
+                            <a asp-action="Edit" asp-route-id="@item.IdAportacion" class="btn btn-sm btn-outline-primary rounded-pill px-2.5">Editar</a>
+                            <a asp-action="Details" asp-route-id="@item.IdAportacion" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5">Detalles</a>
+                            <a asp-action="Delete" asp-route-id="@item.IdAportacion" class="btn btn-sm btn-outline-danger rounded-pill px-2.5">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Recibo Oficial de Aportación -->
+<div class="modal fade" id="modalReciboAportacion" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 rounded-4 overflow-hidden">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-receipt-cutoff text-success me-2"></i>Comprobante Oficial de Aportación
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="recibo-papel">
+                    <div class="recibo-header-banner d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <div class="small text-uppercase opacity-75 fw-semibold">Colonia Alberto Maferrer</div>
+                            <h5 class="fw-bold mb-0">Recibo de Pago / Aportación Residencial</h5>
+                        </div>
+                        <div class="text-md-end">
+                            <div class="small opacity-75">N° Comprobante</div>
+                            <div class="fw-bold fs-6" id="recComprobante">S/N</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-3 border-bottom">
+                        <div>
+                            <div class="text-muted small">Residente / Habitante</div>
+                            <div class="fw-bold fs-5 text-dark" id="recHabitante">-</div>
+                            <div class="text-muted small">Fecha de registro: <strong class="text-dark" id="recFecha">-</strong></div>
+                        </div>
+                        <div class="text-end">
+                            <span id="recSello" class="recibo-sello-ok">PAGADO</span>
+                            <div class="text-muted small mt-1">Folio interno: <span id="recId">#0</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-light rounded-3 p-3 border mb-3">
+                        <div class="text-muted small mb-1">Concepto de la aportación</div>
+                        <div class="fw-semibold text-dark" id="recConcepto">-</div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-2">
+                        <span class="text-muted fw-semibold">Monto Total</span>
+                        <span class="fw-bold fs-3 text-success" id="recMonto">$0.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-success rounded-pill px-4" onclick="window.print()">
+                    <i class="bi bi-printer-fill me-1"></i>Imprimir / Guardar PDF
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function actualizarMetricasAportaciones() {
+        const filas = Array.from(document.querySelectorAll("#tablaAportaciones tbody tr"));
+        let totalRecaudado = 0;
+        let countSolventes = 0;
+        let countPendientes = 0;
+
+        filas.forEach(tr => {
+            if (tr.style.display === "none") return;
+
+            const monto = parseFloat(tr.getAttribute("data-monto") || "0") || 0;
+            const estado = (tr.getAttribute("data-estado") || "").trim().toLowerCase();
+
+            if (estado === "pagado" || estado === "solvente") {
+                totalRecaudado += monto;
+                countSolventes++;
+            } else {
+                countPendientes++;
+            }
+        });
+
+        const elTotal = document.getElementById("kpiTotalRecaudado");
+        const elSolv = document.getElementById("kpiSolventes");
+        const elPend = document.getElementById("kpiPendientes");
+
+        if (elTotal) {
+            elTotal.textContent = totalRecaudado.toLocaleString("en-US", {
+                style: "currency",
+                currency: "USD",
+                minimumFractionDigits: 2
+            });
+        }
+        if (elSolv) elSolv.textContent = countSolventes;
+        if (elPend) elPend.textContent = countPendientes;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        actualizarMetricasAportaciones();
+
+        const input = document.getElementById("filtroInteractivo");
+        const tbody = document.querySelector("#tablaAportaciones tbody");
+        const contador = document.getElementById("contadorFilas");
+
+        if (input && tbody) {
+            input.addEventListener("input", function () {
+                const texto = this.value.toLowerCase().trim();
+                let visibles = 0;
+
+                tbody.querySelectorAll("tr").forEach(fila => {
+                    const coincide = fila.textContent.toLowerCase().includes(texto);
+                    fila.style.display = coincide ? "" : "none";
+                    if (coincide) visibles++;
+                });
+
+                if (contador) contador.textContent = visibles;
+                actualizarMetricasAportaciones();
+            });
+        }
+
+        const modalEl = document.getElementById("modalReciboAportacion");
+        document.querySelectorAll(".btn-ver-recibo").forEach(btn => {
+            btn.addEventListener("click", function () {
+                const esPagado = this.dataset.pagado === "1";
+                const estado = this.dataset.estado || (esPagado ? "Pagado" : "Pendiente");
+
+                document.getElementById("recId").textContent = `#${this.dataset.id || "0"}`;
+                document.getElementById("recComprobante").textContent = this.dataset.comprobante || "S/N";
+                document.getElementById("recFecha").textContent = this.dataset.fecha || "-";
+                document.getElementById("recHabitante").textContent = this.dataset.habitante || "-";
+                document.getElementById("recConcepto").textContent = this.dataset.concepto || "-";
+                document.getElementById("recMonto").textContent = this.dataset.monto || "$0.00";
+
+                const sello = document.getElementById("recSello");
+                sello.textContent = estado.toUpperCase();
+                sello.className = esPagado ? "recibo-sello-ok" : "recibo-sello-pend";
+
+                const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                modal.show();
+            });
+        });
+    });
+</script>

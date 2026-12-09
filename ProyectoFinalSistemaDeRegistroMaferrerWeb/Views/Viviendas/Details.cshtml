@@ -1,0 +1,19 @@
+﻿@model ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Vivienda
+@{ ViewData["Title"] = "Detalles de Vivienda"; }
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 fw-bold mb-0">Detalles del Registro</h1>
+    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4"><i class="bi bi-arrow-left me-1"></i>Volver a la lista</a>
+</div>
+<div class="row justify-content-center"><div class="col-lg-7"><div class="card border-0 shadow-sm rounded-4"><div class="card-body p-4 p-md-5">
+    <h4 class="fw-bold mb-4 pb-2 border-bottom text-primary"><i class="bi bi-houses-fill me-2"></i>Vivienda @Model.NumeroCasa</h4>
+    <dl class="row g-3 mb-0">
+        <dt class="col-sm-4 text-muted">Número de Casa</dt><dd class="col-sm-8 fw-semibold">@Model.NumeroCasa</dd>
+        <dt class="col-sm-4 text-muted">Pasaje / Calle</dt><dd class="col-sm-8">@Model.Pasaje</dd>
+        <dt class="col-sm-4 text-muted">Estado</dt><dd class="col-sm-8"><span class="badge bg-light text-dark border">@Model.Estado</span></dd>
+        <dt class="col-sm-4 text-muted">Cuota Mensual</dt><dd class="col-sm-8 fw-bold text-success">@Model.CuotaMensual.ToString("C2")</dd>
+        <dt class="col-sm-4 text-muted">Residente</dt><dd class="col-sm-8">@(Model.IdHabitantesNavigation?.Nombre ?? "Sin asignar")</dd>
+    </dl>
+    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+        <a asp-action="Edit" asp-route-id="@Model.IdVivienda" class="btn btn-primary rounded-pill px-4"><i class="bi bi-pencil-square me-1"></i>Editar</a>
+    </div>
+</div></div></div></div>

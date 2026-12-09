@@ -1,0 +1,435 @@
+@model IEnumerable<ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Visitante>
+
+@{
+    ViewData["Title"] = "Listado";
+}
+
+<style>
+    .vis-hero-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.36rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(139, 92, 246, 0.14) 50%, rgba(6, 182, 212, 0.14) 100%);
+        color: #4338ca;
+        border: 1px solid rgba(99, 102, 241, 0.25);
+        margin-bottom: 0.45rem;
+    }
+
+    .vis-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.82rem;
+        background: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 100%);
+        color: #ffffff;
+        box-shadow: 0 5px 14px rgba(79, 70, 229, 0.25);
+        flex-shrink: 0;
+    }
+
+    .vis-house-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.38rem;
+        padding: 0.35rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        font-family: 'JetBrains Mono', monospace;
+        background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+        color: #3730a3;
+        border: 1px solid #c7d2fe;
+    }
+
+    .vis-motif-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.78rem;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        background-color: #f8fafc;
+        color: #334155;
+        border: 1px solid #e2e8f0;
+    }
+
+    .vis-status-active {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.42rem;
+        padding: 0.34rem 0.78rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background-color: #ecfdf5;
+        color: #047857;
+        border: 1px solid #a7f3d0;
+    }
+
+    .vis-status-active .pulse {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .vis-status-out {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.38rem;
+        padding: 0.34rem 0.78rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background-color: #f1f5f9;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+    }
+
+    .vis-host-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.3rem 0.72rem;
+        border-radius: 999px;
+        background-color: #f8faff;
+        border: 1px solid #e0e7ff;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #1e293b;
+    }
+
+    .action-btn-group .btn {
+        border-radius: 9px !important;
+        padding: 0.36rem 0.62rem;
+    }
+
+    .qr-pass-card {
+        background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 65%, #312e81 100%);
+        color: #ffffff;
+        border-radius: 18px;
+        padding: 1.4rem;
+    }
+
+    .qr-box-wrap {
+        background: #ffffff;
+        padding: 12px;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    @@media print {
+        body * {
+            visibility: hidden !important;
+        }
+
+        #modalPaseQR,
+        #modalPaseQR * {
+            visibility: visible !important;
+        }
+
+        #modalPaseQR {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 24px !important;
+            background: #ffffff !important;
+            overflow: visible !important;
+        }
+
+        #modalPaseQR .modal-dialog {
+            max-width: 480px !important;
+            margin: 0 auto !important;
+        }
+
+        #modalPaseQR .modal-content {
+            box-shadow: none !important;
+            border: none !important;
+        }
+
+        #modalPaseQR .modal-header .btn-close,
+        #modalPaseQR .modal-footer {
+            display: none !important;
+        }
+
+        .qr-pass-card,
+        .qr-box-wrap {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+    }
+</style>
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+        <div class="vis-hero-pill">
+            <i class="bi bi-person-badge-fill"></i>
+            <span>Control de Acceso Residencial</span>
+        </div>
+        <h1 class="h3 fw-bold mb-0">Listado</h1>
+    </div>
+    <a asp-action="Create" class="btn btn-primary rounded-pill px-4 py-2">
+        <i class="bi bi-plus-lg me-1"></i>Nuevo registro
+    </a>
+</div>
+
+<form asp-action="Index" method="get" class="card p-3 mb-4">
+    <div class="row g-2 align-items-center">
+        <div class="col-md-7">
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search text-primary"></i></span>
+                <input type="text" id="filtroInteractivo" name="buscar" value="@ViewData["Buscar"]" class="form-control" placeholder="Escribe para filtrar al instante o presiona Buscar en la base de datos..." />
+            </div>
+        </div>
+        <div class="col-auto d-flex gap-2">
+            <button type="submit" class="btn btn-primary rounded-pill px-3"><i class="bi bi-funnel-fill me-1"></i>Buscar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-3">Limpiar</a>
+        </div>
+        <div class="col text-md-end text-muted small">
+            Mostrando <strong class="text-dark" id="contadorFilas">@Model.Count()</strong> registro(s)
+        </div>
+    </div>
+</form>
+
+<div class="card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.HoraEntrada)</th>
+                    <th>@Html.DisplayNameFor(model => model.NombreVisitante)</th>
+                    <th>@Html.DisplayNameFor(model => model.NumeroCasa)</th>
+                    <th>@Html.DisplayNameFor(model => model.Motivo)</th>
+                    <th>@Html.DisplayNameFor(model => model.HoraSalida)</th>
+                    <th>Habitante</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var nombreVis = item.NombreVisitante ?? "";
+                    var partes = nombreVis.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    var iniciales = partes.Length >= 2
+                        ? $"{partes[0][0]}{partes[^1][0]}".ToUpper()
+                        : (partes.Length == 1 && partes[0].Length > 0 ? partes[0][0].ToString().ToUpper() : "?");
+
+                    var habObj = item.GetType().GetProperty("Habitante")?.GetValue(item)
+                              ?? item.GetType().GetProperty("IdHabitantesNavigation")?.GetValue(item)
+                              ?? item.GetType().GetProperty("IdHabitanteNavigation")?.GetValue(item);
+                    var nombreHab = habObj?.GetType().GetProperty("Nombre")?.GetValue(habObj)?.ToString();
+                    if (string.IsNullOrWhiteSpace(nombreHab))
+                    {
+                        var idHab = item.GetType().GetProperty("IdHabitantes")?.GetValue(item)
+                                 ?? item.GetType().GetProperty("IdHabitante")?.GetValue(item);
+                        nombreHab = idHab != null ? $"Residente #{idHab}" : "Sin asignar";
+                    }
+
+                    var idVisitante = item.GetType().GetProperty("IdVisitantes")?.GetValue(item)
+                                   ?? item.GetType().GetProperty("IdVisitante")?.GetValue(item)
+                                   ?? item.GetType().GetProperty("Id")?.GetValue(item);
+
+                    var tieneSalida = item.HoraSalida != null && !string.IsNullOrWhiteSpace(item.HoraSalida.ToString());
+                    var entradaTexto = item.HoraEntrada.ToString("dd/MM/yyyy HH:mm");
+                    var estadoTexto = tieneSalida ? $"Salida: {item.HoraSalida}" : "En sitio";
+
+                    <tr>
+                        <td class="text-nowrap">
+                            <div class="fw-semibold text-dark">
+                                <i class="bi bi-box-arrow-in-right text-primary me-1"></i>
+                                @Html.DisplayFor(modelItem => item.HoraEntrada)
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="vis-avatar">@iniciales</span>
+                                <span class="fw-bold text-dark">@Html.DisplayFor(modelItem => item.NombreVisitante)</span>
+                            </div>
+                        </td>
+                        <td class="text-nowrap">
+                            <span class="vis-house-badge">
+                                <i class="bi bi-house-door-fill"></i>
+                                @Html.DisplayFor(modelItem => item.NumeroCasa)
+                            </span>
+                        </td>
+                        <td>
+                            <span class="vis-motif-chip">
+                                <i class="bi bi-chat-square-heart text-primary"></i>
+                                @Html.DisplayFor(modelItem => item.Motivo)
+                            </span>
+                        </td>
+                        <td class="text-nowrap">
+                            @if (tieneSalida)
+                            {
+                                <span class="vis-status-out">
+                                    <i class="bi bi-box-arrow-left"></i>
+                                    @Html.DisplayFor(modelItem => item.HoraSalida)
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="vis-status-active">
+                                    <span class="pulse"></span>
+                                    En sitio
+                                </span>
+                            }
+                        </td>
+                        <td class="text-nowrap">
+                            <span class="vis-host-pill">
+                                <i class="bi bi-person-check-fill text-primary"></i>
+                                @nombreHab
+                            </span>
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <div class="d-inline-flex gap-1 action-btn-group">
+                                @if (!tieneSalida && idVisitante != null)
+                                {
+                                    <form asp-action="RegistrarSalida" asp-route-id="@idVisitante" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-success" title="Registrar salida ahora">
+                                            <i class="bi bi-box-arrow-right"></i>
+                                        </button>
+                                    </form>
+                                }
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-dark btn-ver-qr"
+                                        title="Generar Pase QR"
+                                        data-id="@idVisitante"
+                                        data-visitante="@item.NombreVisitante"
+                                        data-casa="@item.NumeroCasa"
+                                        data-motivo="@item.Motivo"
+                                        data-habitante="@nombreHab"
+                                        data-entrada="@entradaTexto"
+                                        data-estado="@estadoTexto">
+                                    <i class="bi bi-qr-code"></i>
+                                </button>
+                                <a asp-action="Edit" asp-route-id="@idVisitante" class="btn btn-sm btn-outline-primary" title="Editar">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@idVisitante" class="btn btn-sm btn-outline-secondary" title="Detalles">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@idVisitante" class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Pase Digital QR -->
+<div class="modal fade" id="modalPaseQR" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 overflow-hidden">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-qr-code-scan text-primary me-2"></i>Pase Digital de Acceso
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="qr-pass-card text-center mb-3">
+                    <div class="small text-uppercase opacity-75 fw-semibold mb-1">Colonia Alberto Maferrer</div>
+                    <h5 class="fw-bold mb-1" id="qrNombreVisitante">-</h5>
+                    <div class="badge bg-light text-dark rounded-pill px-3 py-1 mb-3" id="qrEstadoBadge">En sitio</div>
+
+                    <div class="qr-box-wrap mx-auto my-2">
+                        <div id="qrcodeContainer"></div>
+                    </div>
+
+                    <div class="small opacity-75 mt-2" id="qrCodigoTexto">PASE #0</div>
+                </div>
+
+                <div class="row g-2 small bg-light p-3 rounded-3 border">
+                    <div class="col-6"><strong>Casa:</strong> <span id="qrCasa">-</span></div>
+                    <div class="col-6"><strong>Anfitrión:</strong> <span id="qrHabitante">-</span></div>
+                    <div class="col-6"><strong>Entrada:</strong> <span id="qrEntrada">-</span></div>
+                    <div class="col-6"><strong>Motivo:</strong> <span id="qrMotivo">-</span></div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary rounded-pill px-4" onclick="window.print()">
+                    <i class="bi bi-printer me-1"></i>Imprimir Pase
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const input = document.getElementById("filtroInteractivo");
+        const tabla = document.querySelector("table tbody");
+        const contador = document.getElementById("contadorFilas");
+        if (input && tabla) {
+            input.addEventListener("input", function () {
+                const texto = this.value.toLowerCase().trim();
+                let visibles = 0;
+                tabla.querySelectorAll("tr").forEach(fila => {
+                    const coincide = fila.textContent.toLowerCase().includes(texto);
+                    fila.style.display = coincide ? "" : "none";
+                    if (coincide) visibles++;
+                });
+                if (contador) contador.textContent = visibles;
+            });
+        }
+
+        const modalEl = document.getElementById("modalPaseQR");
+        const qrContainer = document.getElementById("qrcodeContainer");
+        let qrInstance = null;
+
+        document.querySelectorAll(".btn-ver-qr").forEach(btn => {
+            btn.addEventListener("click", function () {
+                const id = this.dataset.id || "";
+                const visitante = this.dataset.visitante || "Visitante";
+                const casa = this.dataset.casa || "-";
+                const motivo = this.dataset.motivo || "-";
+                const habitante = this.dataset.habitante || "-";
+                const entrada = this.dataset.entrada || "-";
+                const estado = this.dataset.estado || "En sitio";
+
+                document.getElementById("qrNombreVisitante").textContent = visitante;
+                document.getElementById("qrEstadoBadge").textContent = estado;
+                document.getElementById("qrCodigoTexto").textContent = `PASE #${id}`;
+                document.getElementById("qrCasa").textContent = casa;
+                document.getElementById("qrHabitante").textContent = habitante;
+                document.getElementById("qrEntrada").textContent = entrada;
+                document.getElementById("qrMotivo").textContent = motivo;
+
+                qrContainer.innerHTML = "";
+                const payload = `MAFERRER-PASE|ID:${id}|VIS:${visitante}|CASA:${casa}|HAB:${habitante}|IN:${entrada}`;
+                qrInstance = new QRCode(qrContainer, {
+                    text: payload,
+                    width: 156,
+                    height: 156,
+                    colorDark: "#0f172a",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+
+                const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                modal.show();
+            });
+        });
+    });
+</script>

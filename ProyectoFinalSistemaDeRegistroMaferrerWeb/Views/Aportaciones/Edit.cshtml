@@ -1,0 +1,127 @@
+﻿@model ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Aportacione
+
+@{
+    ViewData["Title"] = "Editar";
+}
+
+<style>
+    .ap-edit-badge {{
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(139, 92, 246, 0.14) 50%, rgba(6, 182, 212, 0.14) 100%);
+        color: #4338ca;
+        border: 1px solid rgba(99, 102, 241, 0.25);
+        margin-bottom: 0.45rem;
+    }}
+
+    .ap-edit-card {{
+        max-width: 720px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+    }}
+
+    .ap-edit-card .form-label {{
+        font-weight: 700;
+        font-size: 0.84rem;
+        color: #1e293b;
+        margin-bottom: 0.35rem;
+    }}
+
+    .ap-edit-card .form-control,
+    .ap-edit-card .form-select {{
+        border-radius: 12px;
+        border: 1.5px solid #dbe4f0;
+        padding: 0.58rem 0.8rem;
+        font-size: 0.92rem;
+    }}
+
+    .ap-edit-card .form-control:focus,
+    .ap-edit-card .form-select:focus {{
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 3.5px rgba(79, 70, 229, 0.14);
+    }}
+</style>
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+        <div class="ap-edit-badge">
+            <i class="bi bi-pencil-square"></i>
+            <span>Actualización de Aportación</span>
+        </div>
+        <h1 class="h3 fw-bold mb-0">Editar</h1>
+        <small class="text-muted">Al modificar el monto o el estado y guardar, el Total Recaudado se actualizará al instante.</small>
+    </div>
+
+    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-3">
+        <i class="bi bi-arrow-left me-1"></i>Volver a la lista
+    </a>
+</div>
+
+<div class="ap-edit-card">
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger small rounded-3"></div>
+        <input type="hidden" asp-for="IdAportacion" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="IdHabitantes" class="form-label">Habitante</label>
+                <select asp-for="IdHabitantes" class="form-select" asp-items="ViewBag.IdHabitantes"></select>
+                <span asp-validation-for="IdHabitantes" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Fecha" class="form-label">Fecha</label>
+                <input asp-for="Fecha" type="date" class="form-control" />
+                <span asp-validation-for="Fecha" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Concepto" class="form-label">Concepto</label>
+                <input asp-for="Concepto" class="form-control" />
+                <span asp-validation-for="Concepto" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Monto" class="form-label">Monto ($)</label>
+                <input asp-for="Monto" type="number" step="0.01" min="0" class="form-control" />
+                <span asp-validation-for="Monto" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="NumComprobante" class="form-label">N° Comprobante</label>
+                <input asp-for="NumComprobante" class="form-control" placeholder="Ej. C-001" />
+                <span asp-validation-for="NumComprobante" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Estado" class="form-label">Estado</label>
+                <select asp-for="Estado" class="form-select">
+                    <option value="Pagado">Pagado</option>
+                    <option value="Solvente">Solvente</option>
+                    <option value="Pendiente">Pendiente</option>
+                </select>
+                <span asp-validation-for="Estado" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4 pt-3 border-top">
+            <a asp-action="Index" class="btn btn-light border rounded-pill px-4">Volver a la lista</a>
+            <button type="submit" class="btn btn-primary rounded-pill px-4">
+                <i class="bi bi-check-lg me-1"></i>Guardar cambios
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

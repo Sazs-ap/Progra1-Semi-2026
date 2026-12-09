@@ -1,0 +1,140 @@
+﻿@model ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Incidente
+
+@{
+    ViewData["Title"] = "Nuevo Registro";
+}
+
+<style>
+    .inc-form-header {
+        background: linear-gradient(90deg, rgba(79, 70, 229, 0.06) 0%, rgba(139, 92, 246, 0.03) 100%);
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .inc-form-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.14) 0%, rgba(139, 92, 246, 0.14) 100%);
+        color: #4f46e5;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+</style>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-0">Nuevo Registro</h1>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">
+        <i class="bi bi-arrow-left me-1"></i>Volver a la lista
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="card overflow-hidden">
+            <div class="inc-form-header px-4 py-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="inc-form-icon">
+                        <i class="bi bi-shield-exclamation"></i>
+                    </span>
+                    <div>
+                        <h2 class="h6 fw-bold mb-0 text-dark">Incidente</h2>
+                        <small class="text-muted">Reporta una novedad o incidencia dentro de la colonia</small>
+                    </div>
+                </div>
+                <span class="badge rounded-pill text-white px-3 py-2 fw-semibold" style="background: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 100%);">
+    Módulo de Incidentes
+</span>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 px-3 small rounded-3 mb-4"></div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label asp-for="Fecha" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-calendar-event text-primary"></i></span>
+                                <input asp-for="Fecha" type="datetime-local" class="form-control" />
+                            </div>
+                            <span asp-validation-for="Fecha" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Tipo" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-tag text-primary"></i></span>
+                                <input asp-for="Tipo" class="form-control" placeholder="Ej. Ruido, Seguridad, Mantenimiento" />
+                            </div>
+                            <span asp-validation-for="Tipo" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Lugar" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-geo-alt text-primary"></i></span>
+                                <input asp-for="Lugar" class="form-control" placeholder="Ej. Pasaje 3, Entrada principal" />
+                            </div>
+                            <span asp-validation-for="Lugar" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="IdHabitantes" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person-check text-primary"></i></span>
+                                @if (ViewBag.IdHabitantes != null)
+                                {
+                                    <select asp-for="IdHabitantes" class="form-select" asp-items="ViewBag.IdHabitantes"></select>
+                                }
+                                else
+                                {
+                                    <input asp-for="IdHabitantes" type="number" class="form-control" />
+                                }
+                            </div>
+                            <span asp-validation-for="IdHabitantes" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-8">
+                            <label asp-for="Descripcion" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-chat-left-text text-primary"></i></span>
+                                <input asp-for="Descripcion" class="form-control" placeholder="Describe brevemente lo sucedido..." />
+                            </div>
+                            <span asp-validation-for="Descripcion" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="Estado" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-flag text-primary"></i></span>
+                                <select asp-for="Estado" class="form-select">
+                                    <option value="">-- Estado --</option>
+                                    <option value="Abierto">Abierto</option>
+                                    <option value="En proceso">En proceso</option>
+                                    <option value="Cerrado">Cerrado</option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="Estado" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end align-items-center gap-2 mt-5 pt-3 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">Cancelar</a>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4">
+                            <i class="bi bi-check-lg me-1"></i>Guardar incidente
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

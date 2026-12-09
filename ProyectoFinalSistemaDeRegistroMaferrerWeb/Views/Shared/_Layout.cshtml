@@ -1,0 +1,208 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Colonia Alberto Maferrer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="app-shell">
+
+    <!-- Sidebar Lateral -->
+    <aside class="app-sidebar" id="appSidebar">
+        <div class="sidebar-header">
+            <a class="sidebar-brand text-decoration-none" asp-controller="Home" asp-action="Index">
+                <div class="brand-icon">
+                    <i class="bi bi-buildings-fill"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">Alberto Maferrer</span>
+                    <span class="brand-subtitle">Gestión Residencial</span>
+                </div>
+            </a>
+            <button type="button" class="btn btn-sm text-white-50 d-lg-none" id="closeSidebar">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="menu-label">Principal</div>
+            <ul class="nav flex-column gap-1">
+                <li class="nav-item">
+                    <a class="sidebar-link @(currentController == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        <span>Inicio</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="menu-label mt-4">Administración</div>
+            <ul class="nav flex-column gap-1">
+                <li class="nav-item">
+                    <a class="sidebar-link @(currentController == "Habitantes" ? "active" : "")" asp-controller="Habitantes" asp-action="Index">
+                        <i class="bi bi-people-fill"></i>
+                        <span>Habitantes</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="sidebar-link @(currentController == "Aportaciones" ? "active" : "")" asp-controller="Aportaciones" asp-action="Index">
+                        <i class="bi bi-wallet2"></i>
+                        <span>Aportaciones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="sidebar-link @(currentController == "Incidentes" ? "active" : "")" asp-controller="Incidentes" asp-action="Index">
+                        <i class="bi bi-shield-exclamation"></i>
+                        <span>Incidentes</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="sidebar-link @(currentController == "Visitantes" ? "active" : "")" asp-controller="Visitantes" asp-action="Index">
+                        <i class="bi bi-person-badge-fill"></i>
+                        <span>Visitantes</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="sidebar-link @(currentController == "Viviendas" ? "active" : "")" asp-controller="Viviendas" asp-action="Index">
+                        <i class="bi bi-houses-fill"></i>
+                        <span>Viviendas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="sidebar-link @(currentController == "Vehiculos" ? "active" : "")" asp-controller="Vehiculos" asp-action="Index">
+                        <i class="bi bi-car-front-fill"></i>
+                        <span>Vehículos</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="sidebar-link @(currentController == "Reservaciones" ? "active" : "")" asp-controller="Reservaciones" asp-action="Index">
+                        <i class="bi bi-calendar-event-fill"></i>
+                        <span>Reservaciones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="sidebar-link @(currentController == "Avisos" ? "active" : "")" asp-controller="Avisos" asp-action="Index">
+                        <i class="bi bi-megaphone-fill"></i>
+                        <span>Avisos</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="menu-label mt-4">Análisis</div>
+            <ul class="nav flex-column gap-1">
+                <li class="nav-item">
+                    <a class="sidebar-link @(currentController == "Reportes" ? "active" : "")" asp-controller="Reportes" asp-action="Index">
+                        <i class="bi bi-bar-chart-line-fill"></i>
+                        <span>Reportes</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <div class="user-info text-truncate">
+                        <div class="user-name text-truncate">@User.Identity.Name</div>
+                        <div class="user-role">Sesión activa</div>
+                    </div>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                        <button type="submit" class="btn-logout" title="Salir">
+                            <i class="bi bi-box-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    </aside>
+
+    <!-- Backdrop móvil -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Contenedor Principal -->
+    <div class="app-main">
+        <header class="app-topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button type="button" class="btn btn-light border d-lg-none rounded-3" id="openSidebar">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div>
+                    <div class="topbar-breadcrumb">
+                        <span>Colonia Alberto Maferrer</span>
+                        <i class="bi bi-chevron-right mx-1"></i>
+                        <span class="text-dark fw-semibold">@currentController</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <span class="topbar-pill d-none d-md-inline-flex">
+                    <span class="status-dot"></span>
+                    <span>Sistema en línea</span>
+                </span>
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-dark text-white px-3 py-2 rounded-pill fw-semibold">
+                            <i class="bi bi-person-circle text-emerald me-1"></i>@User.Identity.Name
+                        </span>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                            <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                                <i class="bi bi-box-arrow-right me-1"></i>Salir
+                            </button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </header>
+
+        <main role="main" class="app-content">
+            <div class="container-fluid px-3 px-lg-4 py-4">
+                @RenderBody()
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <div class="container-fluid px-3 px-lg-4 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+                <span>&copy; 2026 — Sistema de Gestión Residencial · Colonia Alberto Maferrer</span>
+                <span class="tech-tag">ASP.NET Core MVC · EF Core · SQL Server</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const sidebar = document.getElementById("appSidebar");
+            const backdrop = document.getElementById("sidebarBackdrop");
+            const openBtn = document.getElementById("openSidebar");
+            const closeBtn = document.getElementById("closeSidebar");
+
+            function toggleSidebar(open) {
+                sidebar?.classList.toggle("show", open);
+                backdrop?.classList.toggle("show", open);
+            }
+
+            openBtn?.addEventListener("click", () => toggleSidebar(true));
+            closeBtn?.addEventListener("click", () => toggleSidebar(false));
+            backdrop?.addEventListener("click", () => toggleSidebar(false));
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

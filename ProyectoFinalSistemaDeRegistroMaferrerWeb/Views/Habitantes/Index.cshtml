@@ -1,0 +1,140 @@
+@model IEnumerable<ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Habitante>
+
+@{
+    ViewData["Title"] = "Listado";
+}
+
+<style>
+    .avatar-circle {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.85rem;
+        background: rgba(13, 110, 253, 0.12);
+        color: #0d6efd;
+        flex-shrink: 0;
+    }
+
+    .table-modern thead th {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #6c757d;
+        background-color: #f8f9fa;
+        border-bottom-width: 1px;
+        padding-top: 0.85rem;
+        padding-bottom: 0.85rem;
+    }
+
+    .table-modern tbody td {
+        padding-top: 0.85rem;
+        padding-bottom: 0.85rem;
+        vertical-align: middle;
+    }
+
+    .table-modern tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.03);
+    }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 fw-bold mb-0">Listado</h1>
+    <a asp-action="Create" class="btn btn-primary rounded-pill px-4 shadow-sm">
+        <i class="bi bi-plus-lg me-1"></i>Nuevo registro
+    </a>
+</div>
+
+<form asp-action="Index" method="get" class="card border-0 shadow-sm rounded-3 p-3 mb-3">
+    <div class="row g-2 align-items-center">
+        <div class="col-md-7">
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-primary"></i></span>
+                <input type="text" id="filtroInteractivo" name="buscar" value="@ViewData["Buscar"]" class="form-control" placeholder="Escribe para filtrar al instante o presiona Buscar en la base de datos..." />
+            </div>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary rounded-pill px-3"><i class="bi bi-funnel-fill me-1"></i>Buscar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-3">Limpiar</a>
+        </div>
+        <div class="col text-md-end text-muted small">
+            Mostrando <strong id="contadorFilas">@Model.Count()</strong> registro(s)
+        </div>
+    </div>
+</form>
+
+<div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-modern mb-0">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Codigo)</th>
+                    <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                    <th>@Html.DisplayNameFor(model => model.Direccion)</th>
+                    <th>@Html.DisplayNameFor(model => model.Telefono)</th>
+                    <th class="text-end"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var partes = (item.Nombre ?? "").Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    var iniciales = partes.Length >= 2
+                        ? $"{partes[0][0]}{partes[^1][0]}".ToUpper()
+                        : (partes.Length == 1 && partes[0].Length > 0 ? partes[0][0].ToString().ToUpper() : "?");
+
+                    <tr>
+                        <td>
+                            <span class="badge rounded-pill text-white px-3 py-2 fw-semibold" style="background: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 100%);">
+    @Html.DisplayFor(modelItem => item.Codigo)
+</span>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="avatar-circle">@iniciales</span>
+                                <span class="fw-semibold">@Html.DisplayFor(modelItem => item.Nombre)</span>
+                            </div>
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.Direccion)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Telefono)</td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a asp-action="Edit" asp-route-id="@item.IdHabitantes" class="btn btn-outline-primary" title="Editar">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.IdHabitantes" class="btn btn-outline-secondary" title="Detalles">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.IdHabitantes" class="btn btn-outline-danger" title="Eliminar">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const input = document.getElementById("filtroInteractivo");
+        const tabla = document.querySelector("table tbody");
+        const contador = document.getElementById("contadorFilas");
+        if (!input || !tabla) return;
+        input.addEventListener("input", function () {
+            const texto = this.value.toLowerCase().trim();
+            let visibles = 0;
+            tabla.querySelectorAll("tr").forEach(fila => {
+                const coincide = fila.textContent.toLowerCase().includes(texto);
+                fila.style.display = coincide ? "" : "none";
+                if (coincide) visibles++;
+            });
+            if (contador) contador.textContent = visibles;
+        });
+    });
+</script>

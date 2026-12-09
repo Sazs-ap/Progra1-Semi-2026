@@ -1,0 +1,18 @@
+﻿@model ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Reservacione
+@{ ViewData["Title"] = "Eliminar Reservación"; }
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 fw-bold text-danger mb-0">Eliminar Registro</h1>
+    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4"><i class="bi bi-arrow-left me-1"></i>Cancelar</a>
+</div>
+<div class="row justify-content-center"><div class="col-lg-7"><div class="card border-0 shadow-sm rounded-4 border-top border-danger border-4"><div class="card-body p-4 p-md-5">
+    <div class="alert alert-danger d-flex align-items-center gap-2 rounded-3 mb-4"><i class="bi bi-exclamation-triangle-fill fs-5"></i><span>¿Estás seguro de que deseas cancelar y eliminar esta reservación?</span></div>
+    <dl class="row g-3 mb-0">
+        <dt class="col-sm-4 text-muted">Área Común</dt><dd class="col-sm-8 fw-bold">@Model.AreaComun</dd>
+        <dt class="col-sm-4 text-muted">Fecha</dt><dd class="col-sm-8">@Model.FechaEvento.ToString("dd/MM/yyyy") (@Model.HoraInicio - @Model.HoraFin)</dd>
+        <dt class="col-sm-4 text-muted">Solicitante</dt><dd class="col-sm-8">@(Model.IdHabitantesNavigation?.Nombre ?? "-")</dd>
+    </dl>
+    <form asp-action="Delete" class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+        <input type="hidden" asp-for="IdReservacion" />
+        <button type="submit" class="btn btn-danger rounded-pill px-4"><i class="bi bi-trash me-1"></i>Confirmar Eliminación</button>
+    </form>
+</div></div></div></div>
