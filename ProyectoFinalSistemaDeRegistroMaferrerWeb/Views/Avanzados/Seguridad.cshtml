@@ -1,0 +1,24 @@
+﻿@model IEnumerable<ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Habitante>
+@{ ViewData["Title"] = "Control de Seguridad y Accesos (4 Tablas)"; }
+<div class="mb-4">
+    <span class="badge rounded-pill bg-danger bg-opacity-10 text-danger px-3 py-1 mb-1">FORMULARIO AVANZADO 2 · 4 TABLAS ANIDADAS</span>
+    <h1 class="h3 fw-bold mb-0">Centro de Seguridad, Accesos e Incidentes</h1>
+</div>
+@if (TempData["Mensaje"] != null) { <div class="alert alert-success rounded-4">@TempData["Mensaje"]</div> }
+<div class="card p-4 border-0 shadow-sm rounded-4 mb-4">
+    <h5 class="fw-bold mb-3"><i class="bi bi-shield-check text-danger me-2"></i>Registro Operativo (Habitante + Vivienda + Visitante + Incidente)</h5>
+    <form asp-action="RegistrarOperativoSeguridad" method="post" class="row g-3">
+        @Html.AntiForgeryToken()
+        <div class="col-md-4"><label class="form-label fw-semibold">Residente / Casa Destino</label><select name="idHabitante" asp-items="ViewBag.Residentes" class="form-select" required></select></div>
+        <div class="col-md-4"><label class="form-label fw-semibold">Nombre del Visitante</label><input name="nombreVisitante" class="form-control" placeholder="Ej. Carlos Ramírez" required /></div>
+        <div class="col-md-4"><label class="form-label fw-semibold">Motivo de Ingreso</label><input name="motivoVisita" class="form-control" value="Visita Familiar" required /></div>
+        <div class="col-md-3 d-flex align-items-center"><div class="form-check"><input class="form-check-input" type="checkbox" name="reportarIncidente" value="true" id="chkInc"><label class="form-check-label fw-semibold" for="chkInc">¿Reportar novedad/incidente?</label></div></div>
+        <div class="col-md-3"><input name="tipoIncidente" class="form-control" placeholder="Tipo (ej. Acceso sin autorización)" /></div>
+        <div class="col-md-4"><input name="descripcionIncidente" class="form-control" placeholder="Detalle del reporte en garita" /></div>
+        <div class="col-md-2 d-grid"><button type="submit" class="btn btn-danger rounded-pill">Registrar</button></div>
+    </form>
+</div>
+<div class="row g-3">
+    <div class="col-md-6"><div class="card p-3 border-0 shadow-sm rounded-4"><h6 class="fw-bold">Últimos Accesos Vinculados</h6><ul class="mb-0">@foreach(var v in ViewBag.UltimasVisitas){<li><strong>@v.NombreVisitante</strong> → Casa @v.NumeroCasa (@v.IdHabitantesNavigation?.Nombre)</li>}</ul></div></div>
+    <div class="col-md-6"><div class="card p-3 border-0 shadow-sm rounded-4"><h6 class="fw-bold">Últimos Incidentes Vinculados</h6><ul class="mb-0">@foreach(var i in ViewBag.UltimosIncidentes){<li><strong>@i.Tipo</strong> en @i.Lugar · <span class="badge bg-warning text-dark">@i.Estado</span></li>}</ul></div></div>
+</div>

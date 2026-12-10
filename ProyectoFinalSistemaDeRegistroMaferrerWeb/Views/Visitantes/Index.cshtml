@@ -1,4 +1,4 @@
-@model IEnumerable<ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Visitante>
+﻿@model IEnumerable<ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Visitante>
 
 @{
     ViewData["Title"] = "Listado";
@@ -367,7 +367,7 @@
             </div>
             <div class="modal-footer border-0 pt-0">
                 <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Cerrar</button>
-                <button type="button" class="btn btn-primary rounded-pill px-4" onclick="window.print()">
+                <button type="button" class="btn btn-primary rounded-pill px-4" onclick="imprimirPaseAislado()">
                     <i class="bi bi-printer me-1"></i>Imprimir Pase
                 </button>
             </div>
@@ -377,6 +377,43 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+        function imprimirPaseAislado() {
+        var orig = document.querySelector("#modalPaseQR .modal-body");
+        var clon = orig.cloneNode(true);
+        var origCanvas = orig.querySelector("canvas");
+        var clonBox = clon.querySelector("#qrcodeContainer");
+        if (origCanvas && clonBox) {
+            clonBox.innerHTML = "";
+            var img = document.createElement("img");
+            img.src = origCanvas.toDataURL("image/png");
+            img.style.width = "156px";
+            img.style.height = "156px";
+            clonBox.appendChild(img);
+        }
+        var w = window.open("", "_blank", "width=460,height=640");
+        var lk = w.document.createElement("link");
+        lk.rel = "stylesheet";
+        lk.href = location.origin + "/lib/bootstrap/dist/css/bootstrap.min.css";
+        var st = w.document.createElement("style");
+        st.textContent = "body{padding:24px;display:flex;justify-content:center;font-family:sans-serif}.qr-pass-card{width:380px;text-align:center;background:#1e1b4b!important;color:#fff!important;border-radius:16px;padding:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.qr-box-wrap{background:#fff!important;padding:10px;border-radius:12px;display:inline-flex;justify-content:center;align-items:center}";
+        w.document.head.appendChild(lk);
+        w.document.head.appendChild(st);
+        w.document.body.appendChild(clon);
+        setTimeout(function () { w.focus(); w.print(); w.close(); }, 350);
+    }
+    function imprimirPaseAislado_old() {
+        var orig = document.querySelector("#modalPaseQR .modal-body");
+        var w = window.open("", "_blank", "width=460,height=640");
+        var lk = w.document.createElement("link");
+        lk.rel = "stylesheet";
+        lk.href = location.origin + "/lib/bootstrap/dist/css/bootstrap.min.css";
+        var st = w.document.createElement("style");
+        st.textContent = "body{padding:16px;font-family:sans-serif}.qr-pass-card{background:#1e1b4b!important;color:#fff!important;border-radius:16px;padding:18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.qr-box-wrap{background:#fff!important;padding:10px;border-radius:12px;display:inline-flex}";
+        w.document.head.appendChild(lk);
+        w.document.head.appendChild(st);
+        w.document.body.appendChild(orig.cloneNode(true));
+        setTimeout(function () { w.focus(); w.print(); w.close(); }, 350);
+    }
     document.addEventListener("DOMContentLoaded", function () {
         const input = document.getElementById("filtroInteractivo");
         const tabla = document.querySelector("table tbody");
@@ -417,7 +454,8 @@
                 document.getElementById("qrMotivo").textContent = motivo;
 
                 qrContainer.innerHTML = "";
-                const payload = `MAFERRER-PASE|ID:${id}|VIS:${visitante}|CASA:${casa}|HAB:${habitante}|IN:${entrada}`;
+                const limpiar = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+                const payload = `MAFERRER-PASE|ID:${id}|VIS:${limpiar(visitante)}|CASA:${limpiar(casa)}|HAB:${limpiar(habitante)}|IN:${limpiar(entrada)}`;
                 qrInstance = new QRCode(qrContainer, {
                     text: payload,
                     width: 156,
@@ -433,3 +471,6 @@
         });
     });
 </script>
+
+
+

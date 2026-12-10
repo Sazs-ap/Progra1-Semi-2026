@@ -1,57 +1,24 @@
 ﻿@model ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Visitante
-
-@{
-    ViewData["Title"] = "Detalles";
-}
-
-<h1>Detalles</h1>
-
-<div>
-    <h4>Visitante</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.HoraEntrada)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.HoraEntrada)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NombreVisitante)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.NombreVisitante)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NumeroCasa)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.NumeroCasa)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Motivo)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Motivo)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.HoraSalida)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.HoraSalida)
-        </dd>
-        <dt class = "col-sm-2">
-            Habitante
-        </dt>
-        <dd class = "col-sm-10">
-            @(Model.IdHabitantesNavigation?.Nombre ?? "Sin habitante")
-        </dd>
-    </dl>
+@{ ViewData["Title"] = "Detalles de Visitante"; }
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div><span class="badge rounded-pill bg-info bg-opacity-10 text-info px-3 py-1 mb-1">CONTROL DE ACCESO</span><h1 class="h3 fw-bold mb-0">Detalles de Visita</h1></div>
+    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4"><i class="bi bi-arrow-left me-1"></i>Volver a la lista</a>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Editar</a> |
-    <a asp-action="Index">Volver a la lista</a>
-</div>
-
-
-
+<div class="row justify-content-center"><div class="col-lg-8"><div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="p-4 text-white d-flex justify-content-between align-items-center" style="background: linear-gradient(120deg, #0c4a6e 0%, #0284c7 100%);">
+        <div><h4 class="fw-bold mb-0">@Model.NombreVisitante</h4><small class="text-white-50">Destino: Casa @Model.NumeroCasa</small></div>
+        <span class="badge rounded-pill @(Model.HoraSalida == null ? "bg-warning text-dark" : "bg-light text-dark") px-3 py-2 fw-bold">@(Model.HoraSalida == null ? "En visita" : "Finalizada")</span>
+    </div>
+    <div class="card-body p-4 p-md-5">
+        <div class="row g-4">
+            <div class="col-sm-6"><div class="p-3 rounded-3 bg-light"><small class="text-muted d-block mb-1">Hora Entrada</small><span class="fw-bold text-dark">@Model.HoraEntrada.ToString("dd/MM/yyyy HH:mm")</span></div></div>
+            <div class="col-sm-6"><div class="p-3 rounded-3 bg-light"><small class="text-muted d-block mb-1">Hora Salida</small><span class="fw-bold text-dark">@(Model.HoraSalida?.ToString("dd/MM/yyyy HH:mm") ?? "Pendiente")</span></div></div>
+            <div class="col-sm-6"><div class="p-3 rounded-3 bg-light"><small class="text-muted d-block mb-1">Autoriza</small><span class="fw-semibold text-dark">@(Model.IdHabitantesNavigation?.Nombre ?? "Casa " + Model.NumeroCasa)</span></div></div>
+            <div class="col-sm-6"><div class="p-3 rounded-3 bg-light"><small class="text-muted d-block mb-1">Motivo</small><span class="fw-semibold text-dark">@Model.Motivo</span></div></div>
+        </div>
+        <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary rounded-pill px-4"><i class="bi bi-pencil-square me-1"></i>Editar</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger rounded-pill px-4"><i class="bi bi-trash me-1"></i>Eliminar</a>
+        </div>
+    </div>
+</div></div></div>

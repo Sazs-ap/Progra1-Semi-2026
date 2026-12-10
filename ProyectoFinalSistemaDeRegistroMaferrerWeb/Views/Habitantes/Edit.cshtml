@@ -1,4 +1,4 @@
-@model ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Habitante
+﻿@model ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Habitante
 
 @{
     ViewData["Title"] = "Editar";
@@ -26,7 +26,7 @@
                             <label asp-for="Codigo" class="form-label fw-semibold"></label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light"><i class="bi bi-upc-scan"></i></span>
-                                <input asp-for="Codigo" class="form-control" />
+                                <input asp-for="Codigo" class="form-control bg-light fw-bold text-primary" readonly />
                             </div>
                             <span asp-validation-for="Codigo" class="text-danger small"></span>
                         </div>
@@ -73,3 +73,4 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
+

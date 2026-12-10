@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -54,7 +54,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
         // GET: Incidentes/Create
         public IActionResult Create()
         {
-            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes, "IdHabitantes", "IdHabitantes");
+            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes.OrderBy(h => h.Nombre), "IdHabitantes", "IdHabitantes");
             return View();
         }
 
@@ -71,7 +71,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes, "IdHabitantes", "IdHabitantes", incidente.IdHabitantes);
+            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes.OrderBy(h => h.Nombre), "IdHabitantes", "IdHabitantes", incidente.IdHabitantes);
             return View(incidente);
         }
 
@@ -88,7 +88,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
             {
                 return NotFound();
             }
-            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes, "IdHabitantes", "IdHabitantes", incidente.IdHabitantes);
+            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes.OrderBy(h => h.Nombre), "IdHabitantes", "IdHabitantes", incidente.IdHabitantes);
             return View(incidente);
         }
 
@@ -124,7 +124,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes, "IdHabitantes", "IdHabitantes", incidente.IdHabitantes);
+            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes.OrderBy(h => h.Nombre), "IdHabitantes", "IdHabitantes", incidente.IdHabitantes);
             return View(incidente);
         }
 
@@ -168,4 +168,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
         }
     }
 }
+
+
+
 

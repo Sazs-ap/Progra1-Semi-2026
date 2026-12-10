@@ -1,10 +1,9 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ProyectoFinalSistemaDeRegistroMaferrerWeb.Models;
 
@@ -20,51 +19,59 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
             _context = context;
         }
 
-        // GET: Habitantes
+        private async Task<string> GenerarSiguienteCodigoAsync()
+        {
+            var codigos = await _context.Habitantes.OrderBy(h => h.Nombre).Select(h => h.Codigo).ToListAsync();
+            int maxNum = 0;
+            foreach (var c in codigos)
+            {
+                if (!string.IsNullOrWhiteSpace(c) && c.StartsWith("H", StringComparison.OrdinalIgnoreCase) && int.TryParse(c.Substring(1), out int num))
+                {
+                    if (num > maxNum) maxNum = num;
+                }
+            }
+            return $"H{(maxNum + 1):D3}";
+        }
+
         public async Task<IActionResult> Index(string? buscar)
         {
             ViewData["Buscar"] = buscar;
-            var query = _context.Habitantes.AsQueryable();
+            var query = _context.Habitantes.OrderBy(h => h.Nombre).AsQueryable();
             if (!string.IsNullOrWhiteSpace(buscar))
             {
                 query = query.Where(h => h.Nombre.Contains(buscar) || h.Codigo.Contains(buscar) || (h.Direccion != null && h.Direccion.Contains(buscar)) || (h.Telefono != null && h.Telefono.Contains(buscar)));
             }
-            return View(await query.OrderBy(h => h.Nombre).ToListAsync());
+            return View(await query.OrderBy(h => h.Codigo.Length).ThenBy(h => h.Codigo).ToListAsync());
         }
 
-        // GET: Habitantes/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var habitante = await _context.Habitantes
-                .FirstOrDefaultAsync(m => m.IdHabitantes == id);
-            if (habitante == null)
-            {
-                return NotFound();
-            }
-
+            if (id == null) return NotFound();
+            var habitante = await _context.Habitantes.OrderBy(h => h.Nombre).FirstOrDefaultAsync(m => m.IdHabitantes == id);
+            if (habitante == null) return NotFound();
             return View(habitante);
         }
 
-        // GET: Habitantes/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
-            return View();
+            var modelo = new Habitante { Codigo = await GenerarSiguienteCodigoAsync() };
+            return View(modelo);
         }
 
-        // POST: Habitantes/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Habitante habitante)
         {
+            string correlativoEsperado = await GenerarSiguienteCodigoAsync();
+            if (!string.Equals(habitante.Codigo, correlativoEsperado, StringComparison.OrdinalIgnoreCase))
+            {
+                ModelState.AddModelError("Codigo", $"Solo se permite el código correlativo {correlativoEsperado}.");
+                habitante.Codigo = correlativoEsperado;
+            }
+
             if (ModelState.IsValid)
             {
+                habitante.Codigo = correlativoEsperado;
                 _context.Add(habitante);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
@@ -72,33 +79,23 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
             return View(habitante);
         }
 
-        // GET: Habitantes/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
+            if (id == null) return NotFound();
             var habitante = await _context.Habitantes.FindAsync(id);
-            if (habitante == null)
-            {
-                return NotFound();
-            }
+            if (habitante == null) return NotFound();
             return View(habitante);
         }
 
-        // POST: Habitantes/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Habitante habitante)
         {
-            if (id != habitante.IdHabitantes)
-            {
-                return NotFound();
-            }
+            if (id != habitante.IdHabitantes) return NotFound();
+
+            var original = await _context.Habitantes.OrderBy(h => h.Nombre).AsNoTracking().FirstOrDefaultAsync(h => h.IdHabitantes == id);
+            if (original == null) return NotFound();
+            habitante.Codigo = original.Codigo;
 
             if (ModelState.IsValid)
             {
@@ -109,57 +106,35 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!HabitanteExists(habitante.IdHabitantes))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    if (!HabitanteExists(habitante.IdHabitantes)) return NotFound();
+                    else throw;
                 }
                 return RedirectToAction(nameof(Index));
             }
             return View(habitante);
         }
 
-        // GET: Habitantes/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var habitante = await _context.Habitantes
-                .FirstOrDefaultAsync(m => m.IdHabitantes == id);
-            if (habitante == null)
-            {
-                return NotFound();
-            }
-
+            if (id == null) return NotFound();
+            var habitante = await _context.Habitantes.OrderBy(h => h.Nombre).FirstOrDefaultAsync(m => m.IdHabitantes == id);
+            if (habitante == null) return NotFound();
             return View(habitante);
         }
 
-        // POST: Habitantes/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var habitante = await _context.Habitantes.FindAsync(id);
-            if (habitante != null)
-            {
-                _context.Habitantes.Remove(habitante);
-            }
-
+            if (habitante != null) _context.Habitantes.Remove(habitante);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool HabitanteExists(int id)
-        {
-            return _context.Habitantes.Any(e => e.IdHabitantes == id);
-        }
+        private bool HabitanteExists(int id) => _context.Habitantes.OrderBy(h => h.Nombre).Any(e => e.IdHabitantes == id);
     }
 }
+
+
 

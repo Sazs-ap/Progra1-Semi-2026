@@ -1,0 +1,26 @@
+﻿@model IEnumerable<ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Habitante>
+@{ ViewData["Title"] = "Control Patrimonial y Reservas (4 Tablas)"; }
+<div class="mb-4">
+    <span class="badge rounded-pill bg-success bg-opacity-10 text-success px-3 py-1 mb-1">FORMULARIO AVANZADO 3 · 4 TABLAS ANIDADAS</span>
+    <h1 class="h3 fw-bold mb-0">Control Patrimonial y Aprobación de Áreas Comunes</h1>
+</div>
+@if (TempData["Mensaje"] != null) { <div class="alert alert-success rounded-4">@TempData["Mensaje"]</div> }
+<div class="card p-4 border-0 shadow-sm rounded-4 mb-4">
+    <h5 class="fw-bold mb-3"><i class="bi bi-calendar2-check-fill text-success me-2"></i>Solicitar Reserva con Validación de Solvencia (Habitante + Vivienda + Aportaciones + Reservaciones)</h5>
+    <form asp-action="RegistrarReservaPatrimonial" method="post" class="row g-3">
+        @Html.AntiForgeryToken()
+        <div class="col-md-4"><label class="form-label fw-semibold">Residente Solicitante</label><select name="idHabitante" asp-items="ViewBag.Residentes" class="form-select" required></select></div>
+        <div class="col-md-4"><label class="form-label fw-semibold">Área Común</label><select name="areaComun" class="form-select" required><option>Casa Comunal</option><option>Cancha Deportiva</option><option>Área de Piscina / Parque</option></select></div>
+        <div class="col-md-4"><label class="form-label fw-semibold">Fecha del Evento</label><input type="date" name="fechaEvento" value="@DateTime.Today.AddDays(3).ToString("yyyy-MM-dd")" class="form-control" required /></div>
+        <div class="col-md-2"><label class="form-label fw-semibold">Hora Inicio</label><input type="time" name="horaInicio" value="14:00" class="form-control" required /></div>
+        <div class="col-md-2"><label class="form-label fw-semibold">Hora Fin</label><input type="time" name="horaFin" value="18:00" class="form-control" required /></div>
+        <div class="col-md-3 d-flex align-items-end"><div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="abonarCuota" value="true" id="chkAbono" checked><label class="form-check-label fw-semibold" for="chkAbono">Registrar abono de cuota</label></div></div>
+        <div class="col-md-2"><label class="form-label fw-semibold">Monto ($)</label><input type="number" step="0.01" name="montoAbono" value="25.00" class="form-control" /></div>
+        <div class="col-md-3 d-flex align-items-end"><button type="submit" class="btn btn-success rounded-pill w-100">Procesar Reserva</button></div>
+    </form>
+</div>
+<div class="card p-3 border-0 shadow-sm rounded-4">
+    <h6 class="fw-bold mb-3">Reservaciones Evaluadas por Solvencia</h6>
+    <table class="table mb-0"><thead><tr><th>Residente</th><th>Área Común</th><th>Fecha</th><th>Horario</th><th>Estado</th></tr></thead>
+    <tbody>@foreach(var r in ViewBag.Reservaciones){<tr><td>@r.IdHabitantesNavigation?.Nombre</td><td>@r.AreaComun</td><td>@r.FechaEvento</td><td>@r.HoraInicio - @r.HoraFin</td><td><span class="badge rounded-pill @(r.Estado=="Confirmada"?"bg-success":"bg-warning text-dark")">@r.Estado</span></td></tr>}</tbody></table>
+</div>

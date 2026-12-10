@@ -284,6 +284,10 @@
         <i class="bi bi-calendar-event-fill text-warning"></i>
         <span>Reservaciones</span>
     </a>
+    <a asp-action="Index" asp-route-tipo="auditoria_integral" class="rep-tab @(tipo == "auditoria_integral" ? "active" : "")">
+        <i class="bi bi-layers-fill text-primary"></i>
+        <span>Auditoría Integral</span>
+    </a>
     <a asp-action="Index" asp-route-tipo="avisos" class="rep-tab @(tipo == "avisos" ? "active" : "")">
         <i class="bi bi-megaphone-fill text-info"></i>
         <span>Avisos</span>
@@ -411,6 +415,25 @@
                                 <td>@r.HoraInicio - @r.HoraFin</td>
                                 <td><span class="rep-badge-warn">@r.Estado</span></td>
                                 <td>@(r.IdHabitantesNavigation?.Nombre ?? "-")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else if (tipo == "auditoria_integral")
+            {
+                <table class="table align-middle mb-0" id="tablaReporte">
+                    <thead><tr><th>Código</th><th>Residente</th><th>Vivienda</th><th>Vehículos</th><th>Total Pagado</th><th>Incidentes</th></tr></thead>
+                    <tbody>
+                        @foreach (dynamic x in Model)
+                        {
+                            <tr>
+                                <td><span class="badge bg-primary">@x.Codigo</span></td>
+                                <td class="fw-bold">@x.Nombre</td>
+                                <td>@x.Vivienda</td>
+                                <td>@x.Vehiculos</td>
+                                <td class="fw-bold text-success">@(((decimal)x.TotalPagado).ToString("C2"))</td>
+                                <td>@x.Incidentes</td>
                             </tr>
                         }
                     </tbody>
@@ -735,3 +758,4 @@
         }
     </script>
 }
+

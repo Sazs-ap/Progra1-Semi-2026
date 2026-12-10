@@ -52,7 +52,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
 
                 case "solventes_pendientes":
                     ViewBag.Titulo = "Habitantes solventes y pendientes";
-                    var habitantesConPagos = await _context.Habitantes
+                    var habitantesConPagos = await _context.Habitantes.OrderBy(h => h.Nombre)
                         .Include(h => h.Aportaciones)
                         .ToListAsync();
 
@@ -115,6 +115,27 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
                     ViewBag.Resumen = $"Total de reservaciones: {reservaciones.Count}   |   Confirmadas: {reservaciones.Count(r => r.Estado == "Confirmada")}";
                     return View(reservaciones);
 
+                case "auditoria_integral":
+                    ViewBag.Titulo = "Auditoría Integral Consolidada (Multi-Tabla)";
+                    var listaAudit = await _context.Habitantes
+                        .Include(h => h.Vivienda)
+                        .Include(h => h.Vehiculos)
+                        .Include(h => h.Aportaciones)
+                        .Include(h => h.Incidentes)
+                        .OrderBy(h => h.Codigo.Length).ThenBy(h => h.Codigo)
+                        .ToListAsync();
+                    var resumenAudit = listaAudit.Select(h => new
+                    {
+                        Codigo = h.Codigo,
+                        Nombre = h.Nombre,
+                        Vivienda = h.Vivienda.FirstOrDefault()?.NumeroCasa ?? "Sin casa",
+                        Vehiculos = h.Vehiculos.Count,
+                        TotalPagado = h.Aportaciones.Where(a => EsEstadoSolvente(a.Estado)).Sum(a => a.Monto),
+                        Incidentes = h.Incidentes.Count
+                    }).ToList();
+                    ViewBag.Resumen = $"Residentes auditados: {resumenAudit.Count}   |   Recaudación acumulada: {resumenAudit.Sum(x => x.TotalPagado):C2}";
+                    return View(resumenAudit);
+
                 case "avisos":
                     ViewBag.Titulo = "Historial de avisos y comunicados";
                     var avisos = await _context.Avisos.OrderByDescending(a => a.FechaPublicacion).ToListAsync();
@@ -125,7 +146,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
                     ViewBag.Tipo = "habitantes";
                     ViewBag.Titulo = "Lista de habitantes";
                     var habitantes = await _context.Habitantes
-                        .OrderBy(h => h.Nombre)
+                        .OrderBy(h => h.Codigo.Length).ThenBy(h => h.Codigo)
                         .ToListAsync();
 
                     ViewBag.Resumen = $"Total de habitantes: {habitantes.Count}";
@@ -134,3 +155,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
         }
     }
 }
+
+
+
+

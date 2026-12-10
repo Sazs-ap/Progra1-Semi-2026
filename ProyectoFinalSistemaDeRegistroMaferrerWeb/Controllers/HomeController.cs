@@ -64,7 +64,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
                 mesesValores.Add(sumaMes);
             }
 
-            ViewBag.TotalHabitantes = await _context.Habitantes.CountAsync();
+            ViewBag.TotalHabitantes = await _context.Habitantes.OrderBy(h => h.Nombre).CountAsync();
             ViewBag.RecaudadoMes = recaudadoMes;
             ViewBag.AportacionesPendientes = pendientes.Count;
             ViewBag.AportacionesSolventes = solventes.Count;
@@ -90,3 +90,5 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
         }
     }
 }
+
+

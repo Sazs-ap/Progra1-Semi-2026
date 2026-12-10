@@ -47,7 +47,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
         // GET: Reservaciones/Create
         public IActionResult Create()
         {
-            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes, "IdHabitantes", "Nombre");
+            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes.OrderBy(h => h.Nombre), "IdHabitantes", "Nombre");
             return View();
         }
 
@@ -64,7 +64,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes, "IdHabitantes", "Nombre", reservacione.IdHabitantes);
+            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes.OrderBy(h => h.Nombre), "IdHabitantes", "Nombre", reservacione.IdHabitantes);
             return View(reservacione);
         }
 
@@ -81,7 +81,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
             {
                 return NotFound();
             }
-            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes, "IdHabitantes", "Nombre", reservacione.IdHabitantes);
+            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes.OrderBy(h => h.Nombre), "IdHabitantes", "Nombre", reservacione.IdHabitantes);
             return View(reservacione);
         }
 
@@ -117,7 +117,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes, "IdHabitantes", "Nombre", reservacione.IdHabitantes);
+            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes.OrderBy(h => h.Nombre), "IdHabitantes", "Nombre", reservacione.IdHabitantes);
             return View(reservacione);
         }
 
@@ -161,3 +161,6 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
         }
     }
 }
+
+
+

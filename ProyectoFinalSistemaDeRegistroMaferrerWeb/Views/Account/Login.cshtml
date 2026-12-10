@@ -11,54 +11,203 @@
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://jsdelivr.net">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; margin: 0; overflow-x: hidden; }
+        .login-wrapper { min-height: 100vh; display: flex; }
+        .brand-pane {
+            flex: 1.15;
+            background: radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.35), transparent 45%),
+                        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.22), transparent 45%),
+                        linear-gradient(145deg, #090d16 0%, #1e1b4b 55%, #0f172a 100%);
+            color: #fff;
+            padding: 3.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        .glass-feature {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1rem 1.25rem;
+            transition: transform 0.25s ease;
+        }
+        .glass-feature:hover { transform: translateX(6px); background: rgba(255, 255, 255, 0.1); }
+        .form-pane {
+            flex: 0.85;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: #ffffff;
+        }
+        .login-box { width: 100%; max-width: 410px; animation: fadeUp 0.5s ease; }
+        @@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        .input-group-modern {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            background: #f8fafc;
+        }
+        .input-group-modern:focus-within {
+            border-color: #4f46e5;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+        }
+        .input-group-modern .form-control, .input-group-modern .input-group-text, .input-group-modern .btn {
+            border: none;
+            background: transparent;
+            box-shadow: none;
+        }
+        .btn-login-grad {
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            border: none;
+            color: #fff;
+            border-radius: 14px;
+            padding: 0.78rem;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.25);
+            transition: all 0.2s ease;
+        }
+        .btn-login-grad:hover { transform: translateY(-1px); box-shadow: 0 14px 24px rgba(79, 70, 229, 0.35); color: #fff; }
+        @@media (max-width: 991px) { .brand-pane { display: none; } }
+    </style>
 </head>
-<body class="d-flex align-items-center justify-content-center vh-100" style="font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);">
-    <div class="card border-0 shadow-lg rounded-4" style="width: 100%; max-width: 410px;">
-        <div class="card-body p-4 p-md-5">
-            <div class="text-center mb-4">
-                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
-                    <i class="bi bi-buildings-fill fs-2"></i>
+<body>
+<div class="login-wrapper">
+    <div class="brand-pane">
+        <div class="d-flex justify-content-between align-items-center">
+            <span class="badge rounded-pill px-3 py-2" style="background: rgba(99,102,241,0.25); border: 1px solid rgba(165,180,252,0.3); color: #c7d2fe;">
+                <i class="bi bi-shield-lock-fill me-1"></i> PORTAL ADMINISTRATIVO SEGURO
+            </span>
+            <span class="small text-white-50" id="relojVivo"></span>
+        </div>
+
+        <div class="my-auto py-4">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-4 mb-4" style="width:68px;height:68px;background:linear-gradient(135deg,#4f46e5,#06b6d4);box-shadow:0 12px 28px rgba(79,70,229,0.4);">
+                <i class="bi bi-buildings-fill fs-1 text-white"></i>
+            </div>
+            <h1 class="display-6 fw-bold mb-3">Colonia Alberto Maferrer</h1>
+            <p class="lead text-white-50 mb-4">Plataforma integral de control residencial, seguridad perimetral, solvencia financiera y atención a habitantes.</p>
+
+            <div class="d-flex flex-column gap-3">
+                <div class="glass-feature d-flex align-items-center gap-3">
+                    <i class="bi bi-qr-code-scan fs-4 text-info"></i>
+                    <div><div class="fw-semibold">Control de Garita y Pases QR</div><small class="text-white-50">Emisión instantánea de pases digitales e historial de visitas</small></div>
                 </div>
-                <h4 class="fw-bold mb-1">Colonia Alberto Maferrer</h4>
-                <p class="text-muted small mb-0">Sistema de Gestión Residencial</p>
+                <div class="glass-feature d-flex align-items-center gap-3">
+                    <i class="bi bi-layers-fill fs-4 text-warning"></i>
+                    <div><div class="fw-semibold">Expedientes Multi-Tabla en Tiempo Real</div><small class="text-white-50">Viviendas, vehículos, aportaciones y reservas sincronizadas</small></div>
+                </div>
+                <div class="glass-feature d-flex align-items-center gap-3">
+                    <i class="bi bi-file-earmark-pdf-fill fs-4 text-success"></i>
+                    <div><div class="fw-semibold">Auditoría y Reportes Ejecutivos</div><small class="text-white-50">10 reportes consolidados listos para exportación oficial</small></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center small text-white-50 pt-3 border-top border-white border-opacity-10">
+            <span><i class="bi bi-geo-alt-fill text-info me-1"></i> Residencial Alberto Maferrer</span>
+            <span><span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25">● Sistema Operativo</span></span>
+        </div>
+    </div>
+    <div class="form-pane">
+        <div class="login-box">
+            <div class="mb-4">
+                <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-1 mb-2 fw-semibold">BIENVENIDO</span>
+                <h2 class="fw-bold text-dark mb-1">Iniciar Sesión</h2>
+                <p class="text-muted small mb-0">Ingresa tus credenciales de administración para continuar</p>
             </div>
 
             @if (ViewBag.Error != null)
             {
-                <div class="alert alert-danger py-2 small rounded-3" role="alert">
-                    <i class="bi bi-exclamation-circle-fill me-1"></i>@ViewBag.Error
+                <div class="alert alert-danger d-flex align-items-center py-2 px-3 small rounded-3 border-0 shadow-sm mb-3" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill fs-5 me-2"></i>
+                    <div>@ViewBag.Error</div>
                 </div>
             }
 
-            <form asp-controller="Account" asp-action="Login" method="post">
+            <form asp-controller="Account" asp-action="Login" method="post" id="formLogin">
                 <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
                 <div class="mb-3">
-                    <label for="usuario" class="form-label small fw-semibold">Usuario</label>
-                    <div class="input-group">
-                        <span class="input-group-text bg-light"><i class="bi bi-person text-muted"></i></span>
-                        <input type="text" class="form-control" id="usuario" name="usuario" placeholder="Ingrese su usuario" required autofocus />
+                    <label for="usuario" class="form-label small fw-semibold text-secondary">Usuario o Correo</label>
+                    <div class="input-group input-group-modern">
+                        <span class="input-group-text ps-3"><i class="bi bi-person-fill text-primary"></i></span>
+                        <input type="text" class="form-control py-2" id="usuario" name="usuario" placeholder="Ej. admin" required autofocus autocomplete="username" />
                     </div>
                 </div>
-                <div class="mb-4">
-                    <label for="contrasena" class="form-label small fw-semibold">Contraseña</label>
-                    <div class="input-group">
-                        <span class="input-group-text bg-light"><i class="bi bi-lock text-muted"></i></span>
-                        <input type="password" class="form-control" id="contrasena" name="contrasena" placeholder="••••••••" required />
+
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label for="contrasena" class="form-label small fw-semibold text-secondary mb-1">Contraseña</label>
+                        <span id="capsAviso" class="badge bg-warning text-dark d-none"><i class="bi bi-capslock-fill me-1"></i>Mayús activado</span>
+                    </div>
+                    <div class="input-group input-group-modern">
+                        <span class="input-group-text ps-3"><i class="bi bi-shield-lock-fill text-primary"></i></span>
+                        <input type="password" class="form-control py-2" id="contrasena" name="contrasena" placeholder="••••••••" required autocomplete="current-password" />
+                        <button class="btn pe-3 text-muted" type="button" id="btnVerPass" title="Mostrar u ocultar contraseña">
+                            <i class="bi bi-eye-fill" id="iconoOjo"></i>
+                        </button>
                     </div>
                 </div>
-                <div class="d-grid">
-                    <button type="submit" class="btn btn-primary rounded-pill py-2 fw-semibold">
-                        Ingresar al Sistema <i class="bi bi-arrow-right-short"></i>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-login-grad" id="btnIngresar">
+                        <span>Ingresar al Sistema</span> <i class="bi bi-arrow-right-circle-fill ms-1"></i>
                     </button>
                 </div>
             </form>
 
-            <form asp-controller="Account" asp-action="Salir" method="post" class="d-grid mt-2">
-                <button type="submit" class="btn btn-outline-danger rounded-pill py-2 fw-semibold">
+            <div class="position-relative my-4 text-center">
+                <hr class="text-muted opacity-25" />
+                <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted small">Opciones de sesión</span>
+            </div>
+
+            <form asp-controller="Account" asp-action="Salir" method="post" class="d-grid">
+                <button type="submit" class="btn btn-outline-danger rounded-3 py-2 fw-semibold">
                     <i class="bi bi-power me-1"></i>Salir del Sistema
                 </button>
             </form>
+
+            <p class="text-center text-muted small mt-4 mb-0">
+                <i class="bi bi-lock-fill text-success me-1"></i>Acceso protegido · Colonia Alberto Maferrer
+            </p>
         </div>
     </div>
+</div>
+
+<script>
+    const inputPass = document.getElementById("contrasena");
+    const btnVer = document.getElementById("btnVerPass");
+    const iconoOjo = document.getElementById("iconoOjo");
+    const capsAviso = document.getElementById("capsAviso");
+
+    btnVer.addEventListener("click", () => {
+        const esPass = inputPass.type === "password";
+        inputPass.type = esPass ? "text" : "password";
+        iconoOjo.className = esPass ? "bi bi-eye-slash-fill text-primary" : "bi bi-eye-fill";
+    });
+
+    inputPass.addEventListener("keyup", (e) => {
+        capsAviso.classList.toggle("d-none", !e.getModifierState("CapsLock"));
+    });
+
+    document.getElementById("formLogin").addEventListener("submit", () => {
+        const btn = document.getElementById("btnIngresar");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Verificando acceso...';
+    });
+
+    function actualizarReloj() {
+        const ahora = new Date();
+        document.getElementById("relojVivo").textContent = ahora.toLocaleDateString("es-SV", { weekday: "short", day: "2-digit", month: "short" }) + " · " + ahora.toLocaleTimeString("es-SV", { hour: "2-digit", minute: "2-digit" });
+    }
+    actualizarReloj();
+    setInterval(actualizarReloj, 15000);
+</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -29,7 +29,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
             {
                 query = query.Where(v => v.NombreVisitante.Contains(buscar) || v.NumeroCasa.Contains(buscar) || v.Motivo.Contains(buscar) || (v.IdHabitantesNavigation != null && v.IdHabitantesNavigation.Nombre.Contains(buscar)));
             }
-            return View(await query.OrderByDescending(v => v.Id).ToListAsync());
+            return View(await query.OrderBy(v => v.NombreVisitante).ToListAsync());
         }
 
         // GET: Visitantes/Details/5
@@ -54,7 +54,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
         // GET: Visitantes/Create
         public IActionResult Create()
         {
-            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes, "IdHabitantes", "IdHabitantes");
+            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes.OrderBy(h => h.Nombre), "IdHabitantes", "IdHabitantes");
             return View();
         }
 
@@ -71,7 +71,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes, "IdHabitantes", "IdHabitantes", visitante.IdHabitantes);
+            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes.OrderBy(h => h.Nombre), "IdHabitantes", "IdHabitantes", visitante.IdHabitantes);
             return View(visitante);
         }
 
@@ -88,7 +88,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
             {
                 return NotFound();
             }
-            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes, "IdHabitantes", "IdHabitantes", visitante.IdHabitantes);
+            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes.OrderBy(h => h.Nombre), "IdHabitantes", "IdHabitantes", visitante.IdHabitantes);
             return View(visitante);
         }
 
@@ -124,7 +124,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes, "IdHabitantes", "IdHabitantes", visitante.IdHabitantes);
+            ViewData["IdHabitantes"] = new SelectList(_context.Habitantes.OrderBy(h => h.Nombre), "IdHabitantes", "IdHabitantes", visitante.IdHabitantes);
             return View(visitante);
         }
 
@@ -189,3 +189,6 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
         }
     }
 }
+
+
+
